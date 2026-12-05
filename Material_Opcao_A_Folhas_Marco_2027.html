@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folhas de Apoio · Opção A · Março 2027</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+  --verde: #1B6B48;
+  --verde-2: #2E8B57;
+  --dourado: #D9A441;
+  --creme: #FAF7F0;
+  --texto: #2B2B2B;
+  --cinza: #9E9E9E;
+  --borda: #DDDDDD;
+  --terracota: #A0522D;
+}
+body {
+  background: var(--creme);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+@media screen and (max-width: 800px) { .container { padding: 16px; } }
+
+.barra-topo {
+  background: var(--verde); color: #fff; font-size: 13px; padding: 10px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.cabecalho { margin-top: 18px; }
+.voltar {
+  display: inline-block; font-size: 13px; color: var(--verde); text-decoration: none; font-weight: 600; margin-bottom: 10px;
+}
+.voltar:focus-visible, .nav a:focus-visible, .indice-grade a:focus-visible, .link-b:focus-visible, .btn-imp:focus-visible {
+  outline: 2px solid var(--verde); outline-offset: 2px; border-radius: 4px;
+}
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--cinza); margin: 0; }
+.titulo { font-size: 26px; font-weight: 700; margin: 4px 0; }
+.subtitulo { font-size: 14px; font-style: italic; color: var(--verde); margin: 0; }
+.nota-folhas { font-size: 12px; color: var(--cinza); margin: 4px 0 0; }
+
+.orientacao {
+  background: var(--creme); border: 1px solid #E8D5A8; border-radius: 12px;
+  padding: 16px 18px; margin: 18px 0 8px; font-size: 14px;
+}
+.orientacao p { margin: 0 0 8px; }
+.link-b { display: inline-block; font-size: 13px; color: var(--verde-2); font-weight: 600; text-decoration: none; }
+.orientacao .nota { font-size: 12px; color: var(--cinza); font-style: italic; margin: 8px 0 0; }
+
+.indice { margin-top: 24px; }
+.indice h2 { font-size: 16px; font-weight: 700; margin: 0; }
+.indice .sub { font-size: 13px; color: var(--cinza); margin: 2px 0 12px; }
+.grade-indice { display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); }
+@media screen and (max-width: 900px) and (min-width: 601px) { .grade-indice { grid-template-columns: repeat(3, 1fr); } }
+@media screen and (max-width: 600px) { .grade-indice { grid-template-columns: repeat(2, 1fr); } }
+.grade-indice a {
+  display: block; padding: 12px; background: #FFFFFF; border: 1px solid var(--borda);
+  border-radius: 12px; text-decoration: none; color: #1A1A1A; transition: border-color .15s;
+}
+.grade-indice a:hover { border-color: var(--verde-2); }
+.grade-indice a.atual { background: var(--verde); border-color: #144F35; color: #FFFFFF; }
+.grade-indice .n { font-weight: 700; font-size: 14px; display: block; }
+.grade-indice .d { font-size: 12px; color: #666; display: block; }
+.grade-indice .b { font-size: 11px; color: var(--verde); display: block; }
+.grade-indice a.atual .d, .grade-indice a.atual .b { color: #FFFFFF; }
+.grade-indice .somente {
+  display: inline-block; background: #F6EDE4; color: #8A4B22; border-radius: 5px;
+  padding: 2px 6px; font-weight: 700; font-size: 11px;
+}
+.grade-indice a.atual .somente { background: #FFFFFF; color: var(--verde); }
+
+.aula-secao { display: none; margin-top: 28px; }
+.aula-secao.ativa { display: block; }
+
+.nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #EDEDED;
+}
+.nav a { color: var(--verde); text-decoration: none; font-weight: 600; font-size: 13px; }
+.nav .fim { font-size: 12px; color: var(--cinza); }
+
+.secao-topo { margin-bottom: 4px; }
+.etiqueta-aula {
+  display: inline-block; background: var(--verde); color: #fff; font-size: 11px; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: 6px; text-transform: uppercase; font-weight: 700; margin-right: 6px;
+}
+.etiqueta-data { font-size: 13px; color: #7A7A7A; }
+.etiqueta-terra {
+  display: inline-block; background: var(--terracota); color: #fff; font-size: 11px;
+  padding: 4px 8px; border-radius: 6px; font-weight: 700; margin-left: 6px;
+}
+.secao-topo h2 { font-size: 20px; font-weight: 700; margin: 10px 0 2px; }
+.secao-topo .ref { font-size: 13px; color: var(--verde); margin: 0; }
+
+.barra-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.btn-imp {
+  background: var(--verde-2); color: #fff; border: 0; border-radius: 8px; padding: 9px 15px;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.btn-imp:hover { background: var(--verde); }
+.link-atividade { font-size: 12.5px; color: var(--verde-2); text-decoration: none; font-weight: 600; }
+.nota-exclusiva { font-size: 13px; color: var(--cinza); margin: 8px 0 0; }
+
+/* Folhas */
+.folha {
+  box-sizing: border-box; width: 21cm; max-width: 100%; min-height: 25cm; padding: 1.1cm 1.2cm;
+  background: #FFFFFF; color: #000000; border: 1px dashed #CCCCCC; border-radius: 4px; margin: 0 auto 20px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; line-height: 1.5;
+}
+@media screen and (max-width: 800px) { .folha { width: 100%; min-height: auto; padding: 18px; } }
+.faixa {
+  display: inline-block; border: 1px solid #000; padding: 2px 8px; font-size: 10px; font-weight: 700;
+  letter-spacing: .06em; margin-bottom: 10px;
+}
+.inst-linha {
+  display: flex; justify-content: space-between; font-size: 10px; border-bottom: 1px solid #000;
+  padding-bottom: 4px; margin-bottom: 12px;
+}
+.folha h3.titulo-folha { font-size: 16px; font-weight: 700; text-align: center; margin: 0 0 4px; }
+.ref-folha { font-size: 11px; text-align: center; margin: 0 0 8px; }
+.nome-linha { font-size: 11px; margin-bottom: 14px; }
+.instrucao { font-size: 12px; margin: 0 0 10px; font-style: italic; }
+.folha svg {
+  stroke: #000; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  display: block; margin: 0 auto 12px; max-width: 100%; height: auto;
+}
+.bloco { border-top: 1px dashed #999; margin-top: 14px; padding-top: 12px; }
+.bloco-titulo { font-size: 12px; font-weight: 700; margin: 0 0 6px; }
+.linha-escrita { border-bottom: 1px solid #000; height: 1.3cm; margin-bottom: 6px; }
+.quadro-desenho { border: 2px dashed #000; border-radius: 6px; height: 5cm; margin-bottom: 6px; }
+.legenda-quadro { font-size: 10px; text-align: center; margin: 0 0 4px; }
+.tracejar {
+  text-align: center; font-weight: 700; letter-spacing: 1px; color: #CCCCCC; margin: 8px 0;
+}
+.banco {
+  border: 1px solid #000; padding: 8px 12px; font-size: 11px; text-align: center; margin: 8px 0;
+}
+.circulo { border: 1px solid #000; border-radius: 50%; display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: middle; }
+.ligar-linha { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-size: 12px; }
+.ligar-col { width: 46%; }
+.lista-num { font-size: 12px; margin: 4px 0; }
+.lista-num span.n { display: inline-block; width: 18px; }
+
+.rodape { text-align: center; font-size: 12px; color: var(--cinza); margin-top: 40px; }
+
+.gabaritos { margin-top: 40px; border-top: 2px solid var(--verde); padding-top: 20px; }
+.gabaritos h2 { font-size: 16px; font-weight: 700; margin: 0; }
+.gabaritos .sub { font-size: 13px; color: var(--cinza); margin: 2px 0 12px; }
+.card-gabarito {
+  background: #FFFFFF; border: 1px solid var(--borda); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; font-size: 13px;
+}
+.card-gabarito h4 { margin: 0 0 4px; font-size: 14px; }
+.card-gabarito p { margin: 0; }
+
+@media print {
+  html, body { background: #fff !important; }
+  body.printing-folha .barra-topo,
+  body.printing-folha .cabecalho,
+  body.printing-folha .orientacao,
+  body.printing-folha .indice,
+  body.printing-folha .nav,
+  body.printing-folha .secao-topo,
+  body.printing-folha .barra-botoes,
+  body.printing-folha .link-b,
+  body.printing-folha .gabaritos,
+  body.printing-folha .rodape,
+  body.printing-folha .no-print { display:none !important; }
+  body.printing-folha .container { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  body.printing-folha .conteudo { display:block !important; }
+  body.printing-folha .aula-secao { display:none !important; }
+  body.printing-folha .aula-secao.ativa { display:block !important; }
+  body.printing-folha .folha { display:none !important; }
+  body.printing-folha .folha.alvo {
+    display:block !important; width:100% !important; max-width:100% !important; min-height:0 !important;
+    height:auto !important; padding:0 !important; margin:0 !important; border:0 !important;
+    border-radius:0 !important; box-shadow:none !important; background:#fff !important;
+    box-sizing:border-box !important; color:#000 !important;
+  }
+  body.printing-folha .folha.alvo:not(.ultima) { break-after:page !important; page-break-after:always !important; }
+
+  body.printing-gabaritos .barra-topo,
+  body.printing-gabaritos .cabecalho,
+  body.printing-gabaritos .orientacao,
+  body.printing-gabaritos .indice,
+  body.printing-gabaritos .nav,
+  body.printing-gabaritos .secao-topo,
+  body.printing-gabaritos .barra-botoes,
+  body.printing-gabaritos .rodape,
+  body.printing-gabaritos .aula-secao,
+  body.printing-gabaritos .no-print { display:none !important; }
+  body.printing-gabaritos .container { display:block !important; max-width:none !important; padding:0 !important; }
+  body.printing-gabaritos .gabaritos { display:block !important; }
+  body.printing-gabaritos .gabaritos .card-gabarito { border:1px solid #999 !important; box-shadow:none !important; break-inside:avoid; }
+}
+@page { size: A4 portrait; margin: 14mm; }
+</style>
+</head>
+<body>
+
+<div class="barra-topo">
+  <span>SIB · Ministério Infantil</span>
+  <span>Folhas de Apoio · Março 2027</span>
+</div>
+
+<div class="container">
+  <header class="cabecalho">
+    <a class="voltar" href="index.html" title="Plano de Ensino · Março 2027">← Voltar ao plano de ensino</a>
+    <p class="eyebrow">Ministério Infantil</p>
+    <h1 class="titulo">Folhas de Apoio · Opção A</h1>
+    <p class="subtitulo">Março 2027 · Jesus morreu e ressuscitou por mim</p>
+    <p class="nota-folhas">22 folhas em A4 para imprimir · lápis, lápis de cor e tesoura sem ponta</p>
+  </header>
+
+  <section class="orientacao">
+    <p><strong>Como usar:</strong> março tem treze aulas. Em nove delas há a folha da turma de 3 a 5 anos e a folha da turma de 6 a 10 anos; nas aulas 3, 6, 9 e 12 existe apenas a folha de 3 a 5 anos. As duas imprimem em preto e branco, uma página A4 cada. A atividade manual com imagem e a lista de compras ficam no arquivo <strong>Material_Opcao_B_Atividades_Marco_2027.html</strong>.</p>
+    <a class="link-b" href="Material_Opcao_B_Atividades_Marco_2027.html">Abrir as atividades mão na massa (Opção B) →</a>
+    <p class="nota">Os três arquivos devem ficar na mesma pasta, sem subpastas: o plano como <strong>index.html</strong>, este arquivo das folhas e o arquivo das atividades da Opção B. Se um link não abrir, confira se os nomes estão exatamente assim, respeitando maiúsculas e minúsculas.</p>
+  </section>
+
+  <section class="indice" id="indice">
+    <h2>Aulas</h2>
+    <p class="sub">Toque para abrir as folhas da aula.</p>
+    <nav class="grade-indice" aria-label="Índice das aulas">
+      <a href="#aula-1"><span class="n">Aula 1</span><span class="d">03/03</span><span class="b">Isaías 53.1-6</span></a>
+      <a href="#aula-2"><span class="n">Aula 2</span><span class="d">07/03</span><span class="b">Isaías 53.7-12</span></a>
+      <a href="#aula-3"><span class="n">Aula 3</span><span class="d">07/03</span><span class="somente">Somente 3–5</span></a>
+      <a href="#aula-4"><span class="n">Aula 4</span><span class="d">10/03</span><span class="b">Marcos 15.1-5</span></a>
+      <a href="#aula-5"><span class="n">Aula 5</span><span class="d">14/03</span><span class="b">Marcos 15.6-15</span></a>
+      <a href="#aula-6"><span class="n">Aula 6</span><span class="d">14/03</span><span class="somente">Somente 3–5</span></a>
+      <a href="#aula-7"><span class="n">Aula 7</span><span class="d">17/03</span><span class="b">Marcos 15.16-20</span></a>
+      <a href="#aula-8"><span class="n">Aula 8</span><span class="d">21/03</span><span class="b">Marcos 11.1-11</span></a>
+      <a href="#aula-9"><span class="n">Aula 9</span><span class="d">21/03</span><span class="somente">Somente 3–5</span></a>
+      <a href="#aula-10"><span class="n">Aula 10</span><span class="d">24/03</span><span class="b">Marcos 15.21-39</span></a>
+      <a href="#aula-11"><span class="n">Aula 11</span><span class="d">28/03</span><span class="b">Marcos 16.1-8</span></a>
+      <a href="#aula-12"><span class="n">Aula 12</span><span class="d">28/03</span><span class="somente">Somente 3–5</span></a>
+      <a href="#aula-13"><span class="n">Aula 13</span><span class="d">31/03</span><span class="b">1 Coríntios 15.1-8</span></a>
+    </nav>
+  </section>
+
+  <main class="conteudo">
+
+    <!-- AULA 1 -->
+    <section class="aula-secao" id="aula-1">
+      <nav class="nav no-print"><a href="#indice">← Índice</a><a href="#indice">Índice</a><a href="#aula-2">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 1</span><span class="etiqueta-data">03/03 · quarta, noite</span>
+        <h2>Deus avisou muito antes</h2>
+        <p class="ref">Isaías 53.1-6</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m1a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m1b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m1a','m1b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-1">Atividade manual desta aula →</a>
+      </div>
+
+      <article class="folha" id="m1a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 1 · Março 2027</span></div>
+        <h3 class="titulo-folha">Deus avisou muito antes</h3>
+        <p class="ref-folha">Isaías 53.1-6</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o coração e a cruz. Depois passe o lápis por cima das letras.</p>
+        <svg viewBox="0 0 200 180" width="8cm" aria-hidden="true">
+          <path d="M100 164 C52 124 24 96 24 66 A34 34 0 0 1 100 48 A34 34 0 0 1 176 66 C176 96 148 124 100 164 Z"/>
+          <path d="M100 78 L100 138"/><path d="M78 96 L122 96"/>
+        </svg>
+        <p class="tracejar" style="font-size:19px">DEUS ME AMOU PRIMEIRO</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe você e Jesus</p>
+        <div class="quadro-desenho" style="height:5cm"></div>
+      </article>
+
+      <article class="folha" id="m1b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 1 · Março 2027</span></div>
+        <h3 class="titulo-folha">Deus avisou muito antes</h3>
+        <p class="ref-folha">Isaías 53.1-6</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo com as palavras do quadro.</p>
+        <p style="font-size:12px">Todos nós andávamos desgarrados como __________, cada um se desviava pelo seu __________. (Isaías 53.6)</p>
+        <div class="banco">OVELHAS · CAMINHO · CASA</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Isaías escreveu sobre Jesus muitos anos antes de ele nascer. Por que isso é importante?</p>
+          <div class="lista-num"><span class="n">1.</span><div class="linha-escrita"></div></div>
+          <div class="lista-num"><span class="n">2.</span><div class="linha-escrita"></div></div>
+          <div class="lista-num"><span class="n">3.</span><div class="linha-escrita"></div></div>
+        </div>
+        <div class="bloco">
+          <p class="bloco-titulo">Ligue a palavra ao seu significado</p>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>MESSIAS</div><div class="ligar-col"><span class="circulo"></span>culpa diante de Deus</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>PROFETA</div><div class="ligar-col"><span class="circulo"></span>desobediência</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>TRANSGRESSÃO</div><div class="ligar-col"><span class="circulo"></span>o escolhido de Deus</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>INIQUIDADE</div><div class="ligar-col"><span class="circulo"></span>quem fala por Deus</div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 2 -->
+    <section class="aula-secao" id="aula-2">
+      <nav class="nav no-print"><a href="#aula-1">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-3">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 2</span><span class="etiqueta-data">07/03 · domingo, manhã</span>
+        <h2>O cordeiro que não abriu a boca</h2>
+        <p class="ref">Isaías 53.7-12</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m2a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m2b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m2a','m2b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-2">Atividade manual desta aula →</a>
+      </div>
+
+      <article class="folha" id="m2a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 2 · Março 2027</span></div>
+        <h3 class="titulo-folha">O cordeiro que não abriu a boca</h3>
+        <p class="ref-folha">Isaías 53.7-12</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o cordeirinho e passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="9cm" aria-hidden="true">
+          <ellipse cx="110" cy="96" rx="52" ry="30"/>
+          <circle cx="80" cy="80" r="14"/><circle cx="108" cy="74" r="16"/><circle cx="136" cy="80" r="14"/>
+          <circle cx="50" cy="84" r="18"/>
+          <path d="M36 70 q-10 -12 4 -14 q10 -2 10 8"/>
+          <circle cx="46" cy="80" r="2.5"/>
+          <path d="M44 92 q6 4 12 0"/>
+          <path d="M82 124 L82 146"/><path d="M102 126 L102 148"/><path d="M120 124 L120 146"/><path d="M138 124 L138 146"/>
+        </svg>
+        <p class="tracejar" style="font-size:17px">COMO UM CORDEIRO, ELE NÃO ABRIU A BOCA</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe Jesus cuidando de uma ovelha</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+
+      <article class="folha" id="m2b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 2 · Março 2027</span></div>
+        <h3 class="titulo-folha">O cordeiro que não abriu a boca</h3>
+        <p class="ref-folha">Isaías 53.7-12</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete os versículos com as palavras do quadro.</p>
+        <p style="font-size:12px">Como um __________ foi levado ao matadouro, e como a ovelha muda perante os seus tosquiadores, ele não abriu a sua __________. (Isaías 53.7)</p>
+        <div class="banco">CORDEIRO · BOCA · MÃO</div>
+        <p style="font-size:12px">Mas ele foi ferido por causa das nossas transgressões, e pelas suas feridas fomos __________. (Isaías 53.5)</p>
+        <div class="banco">SARADOS · TRISTES · RICOS</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">O silêncio de Jesus foi fraqueza ou força? Explique com suas palavras.</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 3 -->
+    <section class="aula-secao" id="aula-3">
+      <nav class="nav no-print"><a href="#aula-2">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-4">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 3</span><span class="etiqueta-data">07/03 · domingo, noite</span><span class="etiqueta-terra">SOMENTE 3 A 5 ANOS</span>
+        <h2>A ovelha que se perdeu</h2>
+        <p class="ref">Isaías 53.6</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m3a'])">Imprimir folha 3 a 5</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-3">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m3a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 3 · Março 2027</span></div>
+        <h3 class="titulo-folha">A ovelha que se perdeu</h3>
+        <p class="ref-folha">Isaías 53.6</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a ovelhinha e o pastor. Passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 180" width="8.5cm" aria-hidden="true">
+          <circle cx="76" cy="42" r="16"/>
+          <path d="M58 66 L94 66 L100 130 L52 130 Z"/>
+          <path d="M64 130 L60 168"/><path d="M88 130 L92 168"/>
+          <path d="M58 76 L32 96"/>
+          <path d="M28 40 L28 150"/><path d="M28 40 q14 -10 18 4"/>
+          <ellipse cx="109" cy="62" rx="22" ry="14"/>
+          <circle cx="99" cy="54" r="7"/><circle cx="112" cy="52" r="8"/><circle cx="123" cy="57" r="7"/>
+          <circle cx="132" cy="60" r="8"/>
+          <path d="M104 76 L104 86"/><path d="M116 76 L116 86"/>
+        </svg>
+        <p class="tracejar" style="font-size:20px">JESUS ME BUSCA</p>
+        <p class="legenda-quadro">Desenhe a ovelha que se perdeu</p>
+        <div class="quadro-desenho" style="height:5cm"></div>
+      </article>
+      <p class="nota-exclusiva">Esta aula é exclusiva da faixa de 3 a 5 anos. Existe apenas a Folha A.</p>
+    </section>
+
+    <!-- AULA 4 -->
+    <section class="aula-secao" id="aula-4">
+      <nav class="nav no-print"><a href="#aula-3">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-5">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 4</span><span class="etiqueta-data">10/03 · quarta, noite</span>
+        <h2>O rei que ficou calado</h2>
+        <p class="ref">Marcos 15.1-5</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m4a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m4b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m4a','m4b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-4">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m4a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 4 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei que ficou calado</h3>
+        <p class="ref-folha">Marcos 15.1-5</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o rosto e o coração. Passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 160" width="8.5cm" aria-hidden="true">
+          <circle cx="66" cy="80" r="44"/>
+          <circle cx="52" cy="72" r="3"/><circle cx="80" cy="72" r="3"/>
+          <path d="M52 96 L80 96"/>
+          <path d="M148 122 C126 102 112 88 112 74 A22 22 0 0 1 148 62 A22 22 0 0 1 184 74 C184 88 170 102 148 122 Z"/>
+        </svg>
+        <p class="tracejar" style="font-size:18px">JESUS FICOU CALADO POR MIM</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe um coração bem grande</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m4b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 4 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei que ficou calado</h3>
+        <p class="ref-folha">Marcos 15.1-5</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo e ligue as palavras.</p>
+        <p style="font-size:12px">E Jesus não respondeu mais __________, de sorte que __________ se maravilhava. (Marcos 15.5)</p>
+        <div class="banco">NADA · PILATOS · HERODES</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Ligue a palavra ao seu significado</p>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>SINÉDRIO</div><div class="ligar-col"><span class="circulo"></span>resposta de Jesus</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>PILATOS</div><div class="ligar-col"><span class="circulo"></span>acusação contra Roma</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>"TU O DIZES"</div><div class="ligar-col"><span class="circulo"></span>conselho dos judeus</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>TRAIÇÃO</div><div class="ligar-col"><span class="circulo"></span>governador romano</div></div>
+        </div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Por que o silêncio de Jesus impressionou o juiz?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 5 -->
+    <section class="aula-secao" id="aula-5">
+      <nav class="nav no-print"><a href="#aula-4">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-6">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 5</span><span class="etiqueta-data">14/03 · domingo, manhã</span>
+        <h2>Jesus tomou o meu lugar</h2>
+        <p class="ref">Marcos 15.6-15</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m5a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m5b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m5a','m5b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-5">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m5a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 5 · Março 2027</span></div>
+        <h3 class="titulo-folha">Jesus tomou o meu lugar</h3>
+        <p class="ref-folha">Marcos 15.6-15</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a ficha branca e escreva o seu nome nela.</p>
+        <svg viewBox="0 0 200 140" width="9cm" aria-hidden="true">
+          <rect x="24" y="30" width="66" height="84" rx="8" fill="#DDDDDD"/>
+          <text x="57" y="76" font-size="12" fill="#000" stroke="none" text-anchor="middle">ERRO</text>
+          <rect x="110" y="30" width="66" height="84" rx="8"/>
+          <text x="143" y="76" font-size="12" fill="#000" stroke="none" text-anchor="middle">JESUS</text>
+          <path d="M96 60 q6 10 0 20"/><path d="M96 80 L92 74 M96 80 L100 74"/>
+        </svg>
+        <p class="tracejar" style="font-size:18px">JESUS FICOU NO MEU LUGAR</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe você e um amigo</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m5b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 5 · Março 2027</span></div>
+        <h3 class="titulo-folha">Jesus tomou o meu lugar</h3>
+        <p class="ref-folha">Marcos 15.6-15</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo com as palavras do quadro.</p>
+        <p style="font-size:12px">E Pilatos, querendo satisfazer a multidão, soltou-lhes __________, e, açoitado Jesus, o entregou para que fosse __________. (Marcos 15.15)</p>
+        <div class="banco">BARRABÁS · CRUCIFICADO · PRESO</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">O povo escolheu o culpado e rejeitou o inocente. O que isso significa para você?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+        <div class="bloco">
+          <p class="bloco-titulo">Escreva seu nome no lugar de Barrabás</p>
+          <p style="font-size:12px">Barrabás foi solto e __________ ficou no lugar dele.</p>
+          <div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 6 -->
+    <section class="aula-secao" id="aula-6">
+      <nav class="nav no-print"><a href="#aula-5">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-7">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 6</span><span class="etiqueta-data">14/03 · domingo, noite</span><span class="etiqueta-terra">SOMENTE 3 A 5 ANOS</span>
+        <h2>O amigo no meu lugar</h2>
+        <p class="ref">Marcos 15.6-15</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m6a'])">Imprimir folha 3 a 5</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-6">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m6a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 6 · Março 2027</span></div>
+        <h3 class="titulo-folha">O amigo no meu lugar</h3>
+        <p class="ref-folha">Marcos 15.6-15</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a caixa de presente e passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="8cm" aria-hidden="true">
+          <rect x="44" y="82" width="112" height="76" rx="4"/>
+          <rect x="36" y="62" width="128" height="22" rx="4"/>
+          <path d="M100 62 L100 158"/>
+          <path d="M100 62 q-26 -10 -22 -26 q6 -14 22 2"/>
+          <path d="M100 62 q26 -10 22 -26 q-6 -14 -22 2"/>
+        </svg>
+        <p class="tracejar" style="font-size:19px">JESUS FICOU NO MEU LUGAR</p>
+        <p class="legenda-quadro">Desenhe o presente que você mais gosta</p>
+        <div class="quadro-desenho" style="height:5cm"></div>
+      </article>
+      <p class="nota-exclusiva">Esta aula é exclusiva da faixa de 3 a 5 anos. Existe apenas a Folha A.</p>
+    </section>
+
+    <!-- AULA 7 -->
+    <section class="aula-secao" id="aula-7">
+      <nav class="nav no-print"><a href="#aula-6">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-8">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 7</span><span class="etiqueta-data">17/03 · quarta, noite</span>
+        <h2>O rei coroado de espinhos</h2>
+        <p class="ref">Marcos 15.16-20</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m7a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m7b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m7a','m7b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-7">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m7a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 7 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei coroado de espinhos</h3>
+        <p class="ref-folha">Marcos 15.16-20</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a coroa e passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="8cm" aria-hidden="true">
+          <circle cx="100" cy="86" r="40"/>
+          <path d="M140 86 L156 86"/><path d="M135 66 L148 52"/><path d="M120 51 L128 32"/><path d="M100 46 L100 26"/>
+          <path d="M80 51 L72 32"/><path d="M65 66 L52 52"/><path d="M60 86 L44 86"/><path d="M65 106 L52 120"/>
+          <path d="M80 121 L72 140"/><path d="M100 126 L100 146"/><path d="M120 121 L128 140"/><path d="M135 106 L148 120"/>
+        </svg>
+        <p class="tracejar" style="font-size:18px">JESUS É O REI DE VERDADE</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe uma coroa bonita para Jesus</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m7b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 7 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei coroado de espinhos</h3>
+        <p class="ref-folha">Marcos 15.16-20</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo com as palavras do quadro.</p>
+        <p style="font-size:12px">E, tecendo uma coroa de __________, puseram-lha, e o saudavam: Salve, __________ dos judeus! (Marcos 15.18)</p>
+        <div class="banco">ESPINHOS · REI · MANTO</div>
+        <p style="font-size:12px">Vestiram-no de __________, a cor dos reis.</p>
+        <div class="banco">PÚRPURA · AZUL · BRANCO</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Os soldados zombaram de Jesus, mas disseram a verdade sem saber. Explique.</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 8 -->
+    <section class="aula-secao" id="aula-8">
+      <nav class="nav no-print"><a href="#aula-7">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-9">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 8</span><span class="etiqueta-data">21/03 · domingo, manhã</span>
+        <h2>O rei que veio no jumentinho</h2>
+        <p class="ref">Marcos 11.1-11</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m8a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m8b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m8a','m8b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-8">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m8a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 8 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei que veio no jumentinho</h3>
+        <p class="ref-folha">Marcos 11.1-11</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o jumentinho e as folhas do caminho. Passe o lápis por cima da palavra.</p>
+        <svg viewBox="0 0 200 170" width="9cm" aria-hidden="true">
+          <ellipse cx="98" cy="98" rx="46" ry="28"/>
+          <path d="M140 86 q18 -8 24 8 q6 16 -10 20 q-12 3 -16 -8"/>
+          <path d="M144 80 L140 60"/><path d="M154 82 L158 60"/>
+          <circle cx="154" cy="94" r="2.5"/><circle cx="161" cy="104" r="3"/>
+          <path d="M70 122 L68 148"/><path d="M90 124 L89 150"/><path d="M116 124 L118 150"/><path d="M134 120 L138 146"/>
+          <path d="M52 92 q-16 4 -12 20"/>
+          <path d="M30 156 q14 -10 24 0"/><path d="M150 156 q14 -10 24 0"/>
+        </svg>
+        <p class="tracejar" style="font-size:22px">HOSANA!</p>
+        <p style="font-size:12px">Agora copie a palavra com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe Jesus no jumentinho</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m8b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 8 · Março 2027</span></div>
+        <h3 class="titulo-folha">O rei que veio no jumentinho</h3>
+        <p class="ref-folha">Marcos 11.1-11</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo e ligue as palavras.</p>
+        <p style="font-size:12px">E os que iam adiante, e os que seguiam, clamavam, dizendo: __________! Bendito o que vem em nome do __________! (Marcos 11.9)</p>
+        <div class="banco">HOSANA · SENHOR · REI</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Ligue a palavra ao seu significado</p>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>HOSANA</div><div class="ligar-col"><span class="circulo"></span>profeta que anunciou a cena</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>JUMENTINHO</div><div class="ligar-col"><span class="circulo"></span>abre a Semana Santa</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>DOMINGO DE RAMOS</div><div class="ligar-col"><span class="circulo"></span>animal do rei pacífico</div></div>
+          <div class="ligar-linha"><div class="ligar-col"><span class="circulo"></span>ZACARIAS</div><div class="ligar-col"><span class="circulo"></span>salva-nos, agora</div></div>
+        </div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Por que Jesus escolheu um jumentinho e não um cavalo?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 9 -->
+    <section class="aula-secao" id="aula-9">
+      <nav class="nav no-print"><a href="#aula-8">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-10">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 9</span><span class="etiqueta-data">21/03 · domingo, noite</span><span class="etiqueta-terra">SOMENTE 3 A 5 ANOS</span>
+        <h2>Hosana! O rei chegou</h2>
+        <p class="ref">Marcos 11.9-10</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m9a'])">Imprimir folha 3 a 5</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-9">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m9a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 9 · Março 2027</span></div>
+        <h3 class="titulo-folha">Hosana! O rei chegou</h3>
+        <p class="ref-folha">Marcos 11.9-10</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a bandeira e as folhas. Passe o lápis por cima da palavra.</p>
+        <svg viewBox="0 0 200 170" width="8.5cm" aria-hidden="true">
+          <path d="M54 18 L54 152"/>
+          <path d="M54 22 L156 22 L156 76 L54 76"/>
+          <text x="105" y="56" font-size="20" fill="#CCCCCC" stroke="none" text-anchor="middle">HOSANA!</text>
+          <path d="M30 156 q16 -12 28 0"/><path d="M142 156 q16 -12 28 0"/>
+        </svg>
+        <p class="tracejar" style="font-size:20px">HOSANA! O REI CHEGOU</p>
+        <p class="legenda-quadro">Desenhe a festa quando Jesus chegou</p>
+        <div class="quadro-desenho" style="height:5cm"></div>
+      </article>
+      <p class="nota-exclusiva">Esta aula é exclusiva da faixa de 3 a 5 anos. Existe apenas a Folha A.</p>
+    </section>
+
+    <!-- AULA 10 -->
+    <section class="aula-secao" id="aula-10">
+      <nav class="nav no-print"><a href="#aula-9">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-11">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 10</span><span class="etiqueta-data">24/03 · quarta, noite</span>
+        <h2>O véu se rasgou</h2>
+        <p class="ref">Marcos 15.21-39</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m10a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m10b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m10a','m10b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-10">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m10a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 10 · Março 2027</span></div>
+        <h3 class="titulo-folha">O véu se rasgou</h3>
+        <p class="ref-folha">Marcos 15.21-39</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte a cortina e passe o lápis por cima da linha do rasgo.</p>
+        <svg viewBox="0 0 200 170" width="8cm" aria-hidden="true">
+          <rect x="26" y="18" width="148" height="12" rx="3"/>
+          <path d="M26 30 L174 30 L174 150 L26 150 Z"/>
+          <path d="M100 30 L92 52 L106 74 L94 96 L108 118 L96 138 L100 150" stroke-width="3"/>
+          <circle cx="44" cy="18" r="4"/><circle cx="78" cy="18" r="4"/><circle cx="122" cy="18" r="4"/><circle cx="156" cy="18" r="4"/>
+        </svg>
+        <p class="tracejar" style="font-size:20px">O CAMINHO ESTÁ ABERTO</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe você orando a Deus</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m10b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 10 · Março 2027</span></div>
+        <h3 class="titulo-folha">O véu se rasgou</h3>
+        <p class="ref-folha">Marcos 15.21-39</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete os versículos com as palavras do quadro.</p>
+        <p style="font-size:12px">E o véu do templo se rasgou em dois, de alto a __________. (Marcos 15.38)</p>
+        <div class="banco">BAIXO · CIMA · LADO</div>
+        <p style="font-size:12px">E o centurião, que estava defronte dele, disse: Verdadeiramente, este homem era o __________ de Deus. (Marcos 15.39)</p>
+        <div class="banco">FILHO · ANJO · REI</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">O véu se rasgou de alto a baixo, e não por mão humana. O que isso significa para nós?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 11 -->
+    <section class="aula-secao" id="aula-11">
+      <nav class="nav no-print"><a href="#aula-10">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-12">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 11</span><span class="etiqueta-data">28/03 · domingo, manhã</span>
+        <h2>Ele não está aqui: ressuscitou!</h2>
+        <p class="ref">Marcos 16.1-8</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m11a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m11b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m11a','m11b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-11">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m11a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 11 · Março 2027</span></div>
+        <h3 class="titulo-folha">Ele não está aqui: ressuscitou!</h3>
+        <p class="ref-folha">Marcos 16.1-8</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o túmulo e a pedra. Passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="9cm" aria-hidden="true">
+          <path d="M14 150 q76 -86 172 0"/>
+          <path d="M76 150 L76 104 a24 24 0 0 1 48 0 L124 150"/>
+          <circle cx="158" cy="128" r="22"/>
+          <path d="M100 92 L100 70"/><path d="M78 98 L64 80"/><path d="M122 98 L136 80"/>
+          <path d="M162 52 L162 20"/><path d="M150 32 L174 32"/>
+        </svg>
+        <p class="tracejar" style="font-size:16px">ELE NÃO ESTÁ AQUI: RESSUSCITOU!</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe o túmulo vazio</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m11b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 11 · Março 2027</span></div>
+        <h3 class="titulo-folha">Ele não está aqui: ressuscitou!</h3>
+        <p class="ref-folha">Marcos 16.1-8</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete os versículos com as palavras do quadro.</p>
+        <p style="font-size:12px">Ele não está aqui; __________. (Marcos 16.6)</p>
+        <div class="banco">RESSUSCITOU · DORMIU · PARTIU</div>
+        <p style="font-size:12px">Cristo __________ pelos nossos pecados, foi __________, e ressuscitou no terceiro dia. (1 Coríntios 15.3-4)</p>
+        <div class="banco">MORREU · SEPULTADO · NEGADO</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Por que é importante que o túmulo estivesse vazio?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AULA 12 -->
+    <section class="aula-secao" id="aula-12">
+      <nav class="nav no-print"><a href="#aula-11">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-13">Próxima aula →</a></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 12</span><span class="etiqueta-data">28/03 · domingo, noite</span><span class="etiqueta-terra">SOMENTE 3 A 5 ANOS</span>
+        <h2>Festa da ressurreição</h2>
+        <p class="ref">Marcos 16.6</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m12a'])">Imprimir folha 3 a 5</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-12">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m12a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 12 · Março 2027</span></div>
+        <h3 class="titulo-folha">Festa da ressurreição</h3>
+        <p class="ref-folha">Marcos 16.6</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte os balões e as estrelinhas. Passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="8.5cm" aria-hidden="true">
+          <ellipse cx="62" cy="56" rx="24" ry="30"/><path d="M62 86 L62 96"/>
+          <ellipse cx="106" cy="44" rx="22" ry="28"/><path d="M106 72 L106 92"/>
+          <ellipse cx="146" cy="60" rx="21" ry="26"/><path d="M146 86 L146 100"/>
+          <path d="M62 96 q22 30 40 44"/><path d="M106 92 q4 26 0 48"/><path d="M146 100 q-22 26 -38 40"/>
+          <path d="M38 128 L44 134"/><path d="M164 128 L158 134"/><path d="M96 140 L102 146"/>
+          <path d="M172 34 L175 42 L183 45 L175 48 L172 56 L169 48 L161 45 L169 42 Z"/>
+          <path d="M28 30 L31 38 L39 41 L31 44 L28 52 L25 44 L17 41 L25 38 Z"/>
+        </svg>
+        <p class="tracejar" style="font-size:20px">JESUS ESTÁ VIVO!</p>
+        <p class="legenda-quadro">Desenhe uma festa na igreja</p>
+        <div class="quadro-desenho" style="height:5cm"></div>
+      </article>
+      <p class="nota-exclusiva">Esta aula é exclusiva da faixa de 3 a 5 anos. Existe apenas a Folha A.</p>
+    </section>
+
+    <!-- AULA 13 -->
+    <section class="aula-secao" id="aula-13">
+      <nav class="nav no-print"><a href="#aula-12">← Aula anterior</a><a href="#indice">Índice</a><span class="fim">Fim das folhas de março</span></nav>
+      <div class="secao-topo">
+        <span class="etiqueta-aula">Aula 13</span><span class="etiqueta-data">31/03 · quarta, noite</span>
+        <h2>Ide e contai: eu vi o Senhor</h2>
+        <p class="ref">1 Coríntios 15.1-8</p>
+      </div>
+      <div class="barra-botoes no-print">
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m13a'])">Imprimir folha 3 a 5</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m13b'])">Imprimir folha 6 a 10</button>
+        <button type="button" class="btn-imp" onclick="imprimirFolhas(['m13a','m13b'])">Imprimir as duas</button>
+        <a class="link-atividade" href="Material_Opcao_B_Atividades_Marco_2027.html#aula-13">Atividade manual desta aula →</a>
+      </div>
+      <article class="folha" id="m13a">
+        <span class="faixa">FOLHA A · 3 A 5 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 13 · Março 2027</span></div>
+        <h3 class="titulo-folha">Ide e contai: eu vi o Senhor</h3>
+        <p class="ref-folha">1 Coríntios 15.1-8</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Pinte o cartão e as estrelas. Passe o lápis por cima da frase.</p>
+        <svg viewBox="0 0 200 170" width="9cm" aria-hidden="true">
+          <rect x="30" y="34" width="140" height="88" rx="10"/>
+          <path d="M70 122 L66 148 L94 122"/>
+          <path d="M50 62 L150 62"/><path d="M50 80 L150 80"/><path d="M50 98 L112 98"/>
+          <path d="M170 62 L173 70 L181 73 L173 76 L170 84 L167 76 L159 73 L167 70 Z"/>
+          <path d="M30 146 L33 154 L41 157 L33 160 L30 168 L27 160 L19 157 L27 154 Z"/>
+        </svg>
+        <p class="tracejar" style="font-size:16px">JESUS ESTÁ VIVO! VOU CONTAR</p>
+        <p style="font-size:12px">Agora copie a frase com a sua letra:</p>
+        <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        <p class="legenda-quadro">Desenhe a pessoa para quem você vai contar</p>
+        <div class="quadro-desenho" style="height:4.5cm"></div>
+      </article>
+      <article class="folha" id="m13b">
+        <span class="faixa">FOLHA B · 6 A 10 ANOS</span>
+        <div class="inst-linha"><span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil</span><span>Aula 13 · Março 2027</span></div>
+        <h3 class="titulo-folha">Ide e contai: eu vi o Senhor</h3>
+        <p class="ref-folha">1 Coríntios 15.1-8</p>
+        <div class="nome-linha">Nome: ________________________________ Data: ______/______</div>
+        <p class="instrucao">Complete o versículo com as palavras do quadro.</p>
+        <p style="font-size:12px">Cristo morreu pelos nossos __________, foi sepultado e ressuscitou no __________ dia, segundo as Escrituras. (1 Coríntios 15.3-4)</p>
+        <div class="banco">PECADOS · TERCEIRO · PRIMEIRO</div>
+        <div class="bloco">
+          <p class="bloco-titulo">Complete a lista das testemunhas de 1 Coríntios 15.5-8</p>
+          <div class="lista-num"><span class="n">1.</span> ______________________________</div>
+          <div class="lista-num"><span class="n">2.</span> ______________________________</div>
+          <div class="lista-num"><span class="n">3.</span> ______________________________</div>
+          <div class="lista-num"><span class="n">4.</span> ______________________________</div>
+          <div class="lista-num"><span class="n">5.</span> ______________________________</div>
+          <div class="lista-num"><span class="n">6.</span> ______________________________</div>
+          <div class="banco">CEFAS · OS DOZE · MAIS DE QUINHENTOS · TIAGO · TODOS OS APÓSTOLOS · PAULO</div>
+        </div>
+        <div class="bloco">
+          <p class="bloco-titulo">Para pensar e escrever</p>
+          <p style="font-size:12px">Se você fosse a única testemunha de uma boa notícia, o que faria?</p>
+          <div class="linha-escrita"></div><div class="linha-escrita"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- GABARITOS -->
+    <section id="gabaritos" class="gabaritos">
+      <h2>Gabaritos</h2>
+      <p class="sub">Para o professor. Não entregar às crianças.</p>
+      <button type="button" class="btn-imp no-print" onclick="imprimirGabaritos()">Imprimir gabaritos</button>
+      <div style="margin-top:14px">
+        <div class="card-gabarito"><h4>Aula 1 — Deus avisou muito antes</h4><p>OVELHAS e CAMINHO. Ligar: MESSIAS–o escolhido de Deus; PROFETA–quem fala por Deus; TRANSGRESSÃO–desobediência; INIQUIDADE–culpa diante de Deus. A pergunta final é pessoal.</p></div>
+        <div class="card-gabarito"><h4>Aula 2 — O cordeiro que não abriu a boca</h4><p>CORDEIRO e BOCA; SARADOS. A reflexão sobre silêncio é pessoal; valorizar respostas que distingam silêncio firme de silêncio covarde.</p></div>
+        <div class="card-gabarito"><h4>Aula 3 — A ovelha que se perdeu</h4><p>Sem respostas fechadas; observar se a criança coloriu a ovelha e o pastor.</p></div>
+        <div class="card-gabarito"><h4>Aula 4 — O rei que ficou calado</h4><p>NADA e PILATOS. Ligar: SINÉDRIO–conselho dos judeus; PILATOS–governador romano; "TU O DIZES"–resposta de Jesus; TRAIÇÃO–acusação contra Roma.</p></div>
+        <div class="card-gabarito"><h4>Aula 5 — Jesus tomou o meu lugar</h4><p>BARRABÁS e CRUCIFICADO. Na frase com o nome, aceitar o próprio nome da criança.</p></div>
+        <div class="card-gabarito"><h4>Aula 6 — O amigo no meu lugar</h4><p>Sem respostas fechadas; observar se a criança coloriu o presente.</p></div>
+        <div class="card-gabarito"><h4>Aula 7 — O rei coroado de espinhos</h4><p>ESPINHOS e REI; PÚRPURA.</p></div>
+        <div class="card-gabarito"><h4>Aula 8 — O rei que veio no jumentinho</h4><p>HOSANA e SENHOR. Ligar: HOSANA–salva-nos, agora; JUMENTINHO–animal do rei pacífico; DOMINGO DE RAMOS–abre a Semana Santa; ZACARIAS–profeta que anunciou a cena.</p></div>
+        <div class="card-gabarito"><h4>Aula 9 — Hosana! O rei chegou</h4><p>Sem respostas fechadas; observar se a criança coloriu a bandeira e as folhas.</p></div>
+        <div class="card-gabarito"><h4>Aula 10 — O véu se rasgou</h4><p>BAIXO e FILHO.</p></div>
+        <div class="card-gabarito"><h4>Aula 11 — Ele não está aqui: ressuscitou!</h4><p>RESSUSCITOU; MORREU e SEPULTADO.</p></div>
+        <div class="card-gabarito"><h4>Aula 12 — Festa da ressurreição</h4><p>Sem respostas fechadas; observar se a criança coloriu os balões e as estrelas.</p></div>
+        <div class="card-gabarito"><h4>Aula 13 — Ide e contai: eu vi o Senhor</h4><p>PECADOS e TERCEIRO. Testemunhas, na ordem: Cefas, os doze, mais de quinhentos irmãos, Tiago, todos os apóstolos, Paulo.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="rodape">SIB · Ministério Infantil · Segunda Igreja Batista de Rondonópolis/MT</p>
+</div>
+
+<script>
+var MODOS = ['printing-folha','printing-gabaritos'];
+function limparImpressao(){
+  MODOS.forEach(function(c){ document.body.classList.remove(c); });
+  document.querySelectorAll('.folha').forEach(function(f){ f.classList.remove('alvo'); f.classList.remove('ultima'); });
+}
+function imprimirFolhas(ids){
+  limparImpressao();
+  var achados = [];
+  ids.forEach(function(id){ var el = document.getElementById(id); if (el) achados.push(el); });
+  if (!achados.length) return;
+  achados.forEach(function(el){ el.classList.add('alvo'); });
+  achados[achados.length - 1].classList.add('ultima');
+  document.body.classList.add('printing-folha');
+  setTimeout(function(){ window.print(); }, 90);
+  setTimeout(limparImpressao, 2500);
+}
+function imprimirGabaritos(){
+  limparImpressao();
+  document.body.classList.add('printing-gabaritos');
+  setTimeout(function(){ window.print(); }, 90);
+  setTimeout(limparImpressao, 2500);
+}
+function mostrarAula(n){
+  document.querySelectorAll('.aula-secao').forEach(function(s){ s.classList.remove('ativa'); });
+  var sec = document.getElementById('aula-' + n);
+  if (!sec) return;
+  sec.classList.add('ativa');
+  document.querySelectorAll('.grade-indice a').forEach(function(a){
+    a.classList.toggle('atual', a.getAttribute('href') === '#aula-' + n);
+  });
+  window.scrollTo(0, 0);
+}
+function aulaDoHash(){
+  var m = (location.hash || '').match(/^#aula-(\d+)$/);
+  return m ? parseInt(m[1], 10) : 1;
+}
+document.addEventListener('DOMContentLoaded', function(){ mostrarAula(aulaDoHash()); });
+window.addEventListener('hashchange', function(){ mostrarAula(aulaDoHash()); });
+window.addEventListener('afterprint', limparImpressao);
+</script>
+</body>
+</html>

@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ensino · Março 2027 · Ministério Infantil</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+--accent: #1B6B48;
+--accent-text: #14503A;
+--accent-contrast: #ffffff;
+--verde: #1B6B48;
+--verde-escuro: #14503A;
+--verde-claro: #2E8B57;
+--dourado: #D9A441;
+--dourado-escuro: #A67C1A;
+--creme: #FAF7F0;
+--bege: #F7F4EC;
+--borda-dourada: #E8D5A8;
+}
+html { scroll-behavior: smooth; }
+body {
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+background: var(--bege);
+color: #1A1A1A;
+margin: 0;
+}
+.pagina { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+.faixa {
+background: linear-gradient(135deg, #2A7A5C, #14503A);
+height: 90px;
+border-radius: 14px;
+color: #fff;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.faixa strong { font-size: 22px; font-weight: 700; }
+.faixa span { font-size: 11px; letter-spacing: .22em; }
+.topo { text-align: center; margin-top: 22px; }
+.topo .eyebrow-linha { font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: #9E9E9E; margin: 0; }
+.topo h1 { font-size: 26px; font-weight: 700; margin: 6px 0; }
+.topo .tema { font-size: 15px; font-style: italic; color: #555; margin: 0; }
+.topo .faixas { font-size: 12.5px; color: #7A7A7A; margin: 6px 0 0; }
+.barra-plano {
+display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 22px 0 26px;
+}
+.barra-plano a {
+display: inline-block;
+padding: 11px 20px;
+border-radius: 999px;
+font-weight: 700;
+font-size: 15px;
+color: #fff;
+background: #14503A;
+border: 2px solid #14503A;
+box-shadow: 0 3px 10px rgba(20,80,58,.25);
+text-decoration: none;
+transition: .15s;
+}
+.barra-plano a:hover { background: #1C6A4C; }
+.barra-plano a.ativo {
+border-color: #D9A441;
+box-shadow: 0 0 0 3px #D9A441, 0 3px 10px rgba(20,80,58,.30);
+}
+.barra-plano button {
+display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 15px;
+color: #fff; background: #14503A; border: 2px solid #14503A; box-shadow: 0 3px 10px rgba(20,80,58,.25);
+cursor: pointer; transition: .15s; font-family: inherit;
+}
+.barra-plano button:hover { background: #1C6A4C; }
+.barra-plano button.ativo { border-color: #D9A441; box-shadow: 0 0 0 3px #D9A441, 0 3px 10px rgba(20,80,58,.30); }
+.painel-aba { display: none; }
+.painel-aba.ativo { display: block; }
+.aula-nav { display: flex; gap: 10px; justify-content: space-between; margin-bottom: 12px; }
+.aula-nav button { padding: 9px 16px; border-radius: 999px; border: 1px solid #14503A; background: #fff; color: #14503A; font-weight: 700; cursor: pointer; font-family: inherit; }
+.aula-nav button:disabled { opacity: .4; cursor: not-allowed; }
+.aula { display: none; }
+.aula.ativa { display: block; }
+.chip.ativo { background: #14503A; color: #fff; border-color: #14503A; }
+button.chip { cursor: pointer; font-family: inherit; }
+@media print {
+.barra-plano, .aula-nav, .atalhos, .btn-acao, .painel-aba:not(.ativo) { display: none !important; }
+.painel-aba.ativo { display: block !important; }
+.aula { display: block !important; }
+}
+.barra-plano a.escala { background: #D9A441; border-color: #D9A441; color: #3A2B00; }
+.secao { margin-top: 36px; scroll-margin-top: 20px; }
+.secao > h2 { font-size: 22px; color: #1B6B48; margin: 0 0 4px; }
+.secao > p.sub { color: #7A7A7A; margin: 0 0 16px; font-size: 14px; }
+.cartao {
+background: #fff; border: 1px solid #E8D5A8; border-radius: 12px; padding: 20px; margin: 16px 0;
+}
+.cartao h3 { margin: 0 0 4px; font-size: 18px; color: #14503A; }
+.cartao .rotulo-autor { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #A67C1A; font-weight: 700; margin: 0 0 10px; }
+.cartao p { line-height: 1.6; font-size: 14.5px; margin: 0 0 12px; }
+.cartao p.assinatura { font-weight: 700; font-size: 13px; color: #555; text-align: right; }
+.panorama { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.panorama .bloco h4 { margin: 0 0 6px; font-size: 14px; color: #1B6B48; }
+.panorama .bloco p { margin: 0; font-size: 14px; line-height: 1.6; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip {
+display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E8D5A8;
+background: #fff; color: #14503A; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.chip:hover { background: #FDF9F0; }
+.btn-acao {
+display: inline-block; padding: 9px 16px; border-radius: 999px; background: #14503A; color: #fff;
+border: none; font-weight: 700; font-size: 14px; cursor: pointer; margin: 4px 4px 4px 0;
+}
+.btn-acao:hover { background: #1C6A4C; }
+.btn-acao.secundario { background: #fff; color: #14503A; border: 1px solid #14503A; }
+.aula { background: #fff; border: 1px solid #E8D5A8; border-radius: 12px; padding: 20px; margin: 16px 0; break-inside: avoid; scroll-margin-top: 20px; }
+.aula .meta { font-size: 12px; text-transform: uppercase; color: #A67C1A; font-weight: 700; letter-spacing: .04em; margin: 0; }
+.aula h3 { font-size: 19px; font-weight: 700; color: #1B6B48; margin: 4px 0 8px; }
+.etiqueta { display: inline-block; background: #FFF8E6; color: #A67C1A; border: 1px solid #D9A441; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.bloco-aula { margin: 12px 0; }
+.bloco-aula .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9E9E9E; font-weight: 700; margin: 0 0 4px; }
+.bloco-aula p, .bloco-aula li { font-size: 14.5px; line-height: 1.6; margin: 0 0 6px; }
+.bloco-aula ul { margin: 0; padding-left: 18px; }
+.versoes { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.versao { background: #FDF9F0; border-left: 3px solid #2E8B57; border-radius: 6px; padding: 10px; }
+.versao .rotulo-v { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #14503A; margin: 0 0 4px; }
+.versao p { font-size: 14.5px; line-height: 1.6; margin: 0 0 6px; }
+.oracao { font-style: italic; }
+.destaque {
+background: #FFF8E6; border: 1px solid #D9A441; border-radius: 10px; padding: 14px; margin-top: 14px;
+}
+.destaque h4 { margin: 0 0 6px; color: #A67C1A; font-size: 15px; }
+.destaque p { margin: 0; font-size: 14px; line-height: 1.6; }
+ol.lista-cuidados { padding-left: 20px; margin: 0; }
+ol.lista-cuidados li { margin-bottom: 10px; line-height: 1.6; font-size: 14.5px; }
+.tabela-wrap { overflow-x: auto; background: #fff; border: 1px solid #E8D5A8; border-radius: 12px; }
+table.cronograma { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+table.cronograma thead th { background: #14503A; color: #fff; text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+table.cronograma td { padding: 10px 12px; border-bottom: 1px solid #efe6cf; }
+table.cronograma tbody tr:nth-child(odd) { background: #fff; }
+table.cronograma tbody tr:nth-child(even) { background: #FDF9F0; }
+.total-linha { font-size: 13px; color: #555; margin-top: 12px; line-height: 1.6; }
+.card-material { flex: 1; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #D9A441; box-shadow: 0 2px 8px rgba(20,80,58,.25); flex-shrink: 0; }
+.avatar-iniciais { width: 72px; height: 72px; border-radius: 50%; background: #14503A; color: #fff; font-weight: 700; font-size: 22px; align-items: center; justify-content: center; border: 3px solid #D9A441; flex-shrink: 0; }
+.cabecalho-lider { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.cabecalho-lider .nome-lider { font-weight: 700; margin: 0; font-size: 15px; }
+.cabecalho-lider .cargo-lider { font-size: 12.5px; color: #7A7A7A; margin: 2px 0 0; }
+.nota-links { font-size: 11.5px; color: #7A7A7A; margin: 6px 0 0; }
+.arquivos-esperados { font-size: 12px; color: #7A7A7A; margin: 12px 0 0; }
+.grade-material { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.atalhos-material { list-style: none; padding: 0; margin: 0; }
+.atalhos-material li { padding: 8px 0; border-bottom: 1px solid #efe6cf; font-size: 14px; }
+.nota { font-size: 12px; color: #7A7A7A; margin-top: 10px; }
+.rodape { text-align: center; font-size: 12px; color: #9E9E9E; margin-top: 40px; }
+.link-acao { color: #14503A; font-weight: 700; text-decoration: none; }
+.link-acao:hover { text-decoration: underline; }
+@media (min-width: 720px) {
+.panorama { grid-template-columns: repeat(3, 1fr); }
+.versoes { grid-template-columns: 1fr 1fr; }
+.grade-material { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+.pagina { padding: 16px; }
+body { font-size: 13.5px; }
+.barra-plano a { padding: 10px 16px; font-size: 13.5px; }
+}
+@page { size: A4 portrait; margin: 12mm; }
+@media print {
+.barra-plano, .btn-acao, .atalhos, .faixa { display: none !important; }
+body, .pagina { background: #fff !important; color: #000 !important; }
+.cartao, .aula, .destaque, .tabela-wrap { border: 1px solid #000 !important; background: #fff !important; break-inside: avoid; }
+.versao { background: #fff !important; border-left: 2px solid #000 !important; }
+table.cronograma thead th { background: #ddd !important; color: #000 !important; }
+table.cronograma tbody tr { background: #fff !important; }
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<div class="faixa">
+<strong>2027</strong>
+<span>MINISTÉRIO INFANTIL</span>
+</div>
+
+<header class="topo">
+<p class="eyebrow-linha">Ministério Infantil · 2027</p>
+<h1>Plano de Ensino · Março 2027</h1>
+<p class="tema">Jesus morreu e ressuscitou por mim</p>
+<p class="faixas">Faixas etárias: 3 a 5 anos e 6 a 10 anos · Formato unificado com camadas</p>
+</header>
+
+<nav class="barra-plano" role="tablist">
+<button type="button" role="tab" data-aba="abertura" class="ativo" aria-selected="true">Abertura</button>
+<button type="button" role="tab" data-aba="aulas" aria-selected="false">Aulas</button>
+<button type="button" role="tab" data-aba="orientacoes" aria-selected="false">Orientações</button>
+<button type="button" role="tab" data-aba="cronograma" aria-selected="false">Cronograma</button>
+<button type="button" role="tab" data-aba="material" aria-selected="false">Material</button>
+<a href="painel.html">Painel de Presença</a>
+<a href="escala.html" class="escala">Escala</a>
+</nav>
+
+<!-- SEÇÃO 1 -->
+<section class="secao painel-aba ativo" id="abertura" role="tabpanel">
+<h2>Abertura</h2>
+<p class="sub">Palavra da liderança e panorama do mês.</p>
+
+<div class="cartao">
+<div class="cabecalho-lider"><img src="pesset.jpg" alt="Cristiano Pesset" class="avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="avatar-iniciais" style="display:none">CP</span><div><p class="nome-lider">Cristiano Pesset</p><p class="cargo-lider">Pastor Presidente</p></div></div>
+<p class="rotulo-autor">Palavra pastoral — 1º trimestre de 2027</p>
+<p>O primeiro trimestre de 2027 foi organizado em torno de um único movimento: do olhar para trás ao olhar para a cruz. Em janeiro, ensinamos gratidão e esperança, porque as misericórdias do Senhor se renovam cada manhã (Lamentações 3.22-23). Em fevereiro, mostramos onde essa esperança se vive: a igreja, casa de Deus e corpo de Cristo, onde cada criança já tem lugar. Em março, entregamos o fundamento de tudo: Jesus morreu e ressuscitou por ela. Gratidão, pertencimento e cruz não são três temas justapostos; são um caminho, e as crianças o percorrem conosco ao longo do trimestre.</p>
+<p>Peço a cada voluntário que prepare a aula olhando para a seguinte. Quem ensina gratidão em janeiro prepara o coração que vai se alegrar em pertencer em fevereiro e que, em março, vai compreender por que a cruz é boa notícia. Nenhuma aula termina em si mesma. E lembrem-se: a lição que a criança guarda não é apenas o que dissemos, mas o modo como fomos até ela. Que o Senhor sustente a nossa equipe neste trimestre e faça da nossa sala a porta de entrada da casa do Pai.</p>
+</div>
+
+<div class="cartao">
+<div class="cabecalho-lider"><img src="thalita.jpg" alt="Thalita Santos do Reis" class="avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="avatar-iniciais" style="display:none">TS</span><div><p class="nome-lider">Thalita Santos do Reis</p><p class="cargo-lider">Líder do Ministério Infantil</p></div></div>
+<p class="rotulo-autor">Palavra da líder do Ministério Infantil — 1º trimestre de 2027</p>
+<p>Este trimestre exige uma equipe alinhada, não apenas disponível. São três temas que se sustentam: gratidão e esperança em janeiro, a igreja em fevereiro, a morte e ressurreição de Jesus em março. Nenhum deles se explica sozinho. Uma criança que não aprendeu a agradecer dificilmente se encantará com a igreja; uma criança que não sabe que pertence não entenderá por que a cruz importa para ela. Prepare cada encontro com o anterior na memória e o seguinte no horizonte.</p>
+<p>Peço três compromissos concretos para os próximos três meses. O primeiro é a leitura antecipada: leia o plano da aula na semana anterior, nunca no momento de entrar na sala. O segundo é a presença: chegue quinze minutos antes, com o material separado e o nome das crianças do dia na cabeça. O terceiro é a continuidade: quando uma criança faltar, note; quando voltar, diga que sentiu falta. É isso que transforma um trimestre em memória. Conto com cada um, e agradeço por cada um.</p>
+</div>
+
+<div class="cartao">
+<p class="rotulo-autor">Panorama do mês</p>
+<div class="panorama">
+<div class="bloco">
+<h4>Por que este tema</h4>
+<p>"Jesus morreu e ressuscitou por mim" é o tema de março de 2027, com três textos-base: Isaías 53, Marcos 15 e 16 e 1 Coríntios 15.1-8. O percurso segue a ordem das Escrituras e se distribui pelas treze aulas do mês em três movimentos. No primeiro, o servo sofredor de Isaías, em duas aulas que mostram que a cruz foi anunciada séculos antes de acontecer. No segundo, a paixão em Marcos: o silêncio diante de Pilatos, a troca com Barrabás, a coroa de espinhos, a entrada no jumentinho e a morte que rasgou o véu do templo. No terceiro, a ressurreição: o túmulo vazio, a festa da Páscoa e a comissão de contar a notícia. Março de 2027 é o mês da Páscoa, com o Domingo de Ramos em 21 e a Ressurreição em 28, e é o calendário da igreja que dá o ritmo do mês.</p>
+</div>
+<div class="bloco">
+<h4>O que queremos alcançar</h4>
+<p>Ensinar às crianças que a cruz não foi acidente nem derrota, mas o plano de amor de Deus para salvá-las. Isaías 53 anuncia o servo ferido pelas nossas transgressões e silencioso como cordeiro. Marcos 15 mostra o inocente que ficou no lugar do culpado, coroado de espinhos e morto entre trevas, rasgando o véu que separava o povo de Deus. Marcos 16 e 1 Coríntios 15 anunciam o túmulo vazio e as testemunhas do Ressuscitado. Ao final do mês, espera-se que cada criança saiba dizer, com as próprias palavras, que Jesus morreu por ela e que está vivo.</p>
+</div>
+<div class="bloco">
+<h4>O que as crianças levam</h4>
+<p>Neste mês de março, ensinaremos o fundamento de tudo. Isaías 53 anuncia, séculos antes, o servo ferido pelas nossas transgressões e silencioso como um cordeiro. Marcos 15 mostra o inocente que ficou no lugar do culpado, coroado de espinhos e morto entre trevas, rasgando o véu do templo de alto a baixo. Marcos 16 e 1 Coríntios 15 anunciam o túmulo vazio e as testemunhas do Ressuscitado. As crianças aprenderão que a cruz não foi acidente nem derrota, e que a ressurreição não é uma ideia bonita: é uma notícia com testemunhas. Jesus morreu por elas e está vivo. Este é o terceiro plano do trimestre e fecha o percurso que começou em janeiro com gratidão e esperança e passou em fevereiro pela igreja, casa de Deus. O retorno de cada voluntário continua sendo importante para os próximos meses. Cada voluntário é um instrumento de Deus para que este mês seja cheio de vida, significado e transformação. Que o Senhor continue renovando suas forças e enchendo seus corações de alegria, e que tudo o que foi semeado com amor produza frutos duradouros nas famílias da nossa igreja.</p>
+</div>
+</div>
+<p class="assinatura" style="margin-top:14px;">Rondonópolis/MT, 01 de março de 2027</p>
+</div>
+</section>
+
+<!-- SEÇÃO 2 -->
+<section class="secao painel-aba" id="aulas" role="tabpanel">
+<h2>As 13 aulas de março</h2>
+<p class="sub">Selecione a aula para ler o plano completo.</p>
+<div class="atalhos">
+<button type="button" class="chip" data-aula-chip="1">1 · 03/03</button>
+<button type="button" class="chip" data-aula-chip="2">2 · 07/03</button>
+<button type="button" class="chip" data-aula-chip="3">3 · 07/03 · 3–5</button>
+<button type="button" class="chip" data-aula-chip="4">4 · 10/03</button>
+<button type="button" class="chip" data-aula-chip="5">5 · 14/03</button>
+<button type="button" class="chip" data-aula-chip="6">6 · 14/03 · 3–5</button>
+<button type="button" class="chip" data-aula-chip="7">7 · 17/03</button>
+<button type="button" class="chip" data-aula-chip="8">8 · 21/03</button>
+<button type="button" class="chip" data-aula-chip="9">9 · 21/03 · 3–5</button>
+<button type="button" class="chip" data-aula-chip="10">10 · 24/03</button>
+<button type="button" class="chip" data-aula-chip="11">11 · 28/03</button>
+<button type="button" class="chip" data-aula-chip="12">12 · 28/03 · 3–5</button>
+<button type="button" class="chip" data-aula-chip="13">13 · 31/03</button>
+</div>
+<div class="aula-nav">
+<button type="button" id="aula-ant">← Aula anterior</button>
+<button type="button" id="aula-prox">Próxima aula →</button>
+</div>
+<button class="btn-acao secundario" type="button" onclick="window.print()">Imprimir / Salvar em PDF</button>
+
+<!-- Aula 1 -->
+<article class="aula ativa" id="aula-1">
+<p class="meta">Aula 1 · 03/03 · Quarta, noite</p>
+<h3>O plano que Deus avisou antes</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Isaías 53.1-6 · Apoio: Isaías 53.4-5 (ARC); Salmo 22.16-18 (ARC); Lucas 24.25-27 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Muitos séculos antes de Jesus nascer, Deus já havia anunciado que o Messias sofreria por nós. A cruz não foi acidente nem derrota: foi o plano de amor de Deus para nos salvar.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Isaías anunciou o sofrimento do Messias séculos antes de Jesus nascer.</li><li><strong>Atitude:</strong> admirar-se de que Deus planejou a salvação desde o início.</li><li><strong>Prática:</strong> agradecer a Jesus por ter vindo cumprir o que Deus prometeu.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo (5 min)</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O aviso antes da surpresa". Mostrar um envelope fechado e dizer que alguém mandou um aviso muito tempo antes de a surpresa acontecer. Abrir e mostrar um coração com uma cruz desenhada. Conversar: Deus avisa antes, porque ele não faz nada de improviso.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"A promessa e o cumprimento". Dar a cada criança um papel com uma promessa simples e seu cumprimento (por exemplo, "vai chover" e "choveu"). Comparar os pares. Introduzir: Isaías escreveu a promessa; o evangelho mostra o cumprimento.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História bíblica (15 a 20 min)</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Há muito, muito tempo, antes de Jesus nascer, Deus falou com um profeta chamado Isaías. Deus contou a ele um segredo: um dia viria alguém que ficaria machucado no lugar das outras pessoas. Isaías escreveu assim: "Ele foi ferido por causa das nossas transgressões." Ninguém entendeu muito bem na época. Mas Deus tinha um plano. Muitos anos depois, Jesus veio e fez exatamente o que Isaías tinha escrito. Deus não inventa no meio do caminho: ele avisa e depois cumpre.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Isaías 53 é o quarto cântico do servo e o texto do Antigo Testamento mais citado no Novo. O capítulo começa com uma pergunta: "Quem creu em nossa pregação?" O povo esperava um Messias glorioso e recebeu um servo desfigurado. O versículo 6 traz o diagnóstico: "Todos nós andávamos desgarrados como ovelhas, cada um se desviava pelo seu caminho." E traz também a solução: "o Senhor fez cair sobre ele a iniquidade de nós todos." A palavra traduzida por ferido indica ferimento mortal. Compare com Lucas 24.25-27, quando o próprio Jesus explica aos discípulos de Emaús que os profetas falavam dele.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação prática (5 a 10 min)</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Quando alguém nos machuca, a gente fica triste. Jesus escolheu ser machucado para nos salvar. Perguntar: "Quem aqui já se machucou? Jesus também se machucou." Encerrar com um agradecimento.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Se a cruz foi planejada, então eu fui amado de propósito. "Antes de eu nascer, Deus já sabia que eu ia precisar de um Salvador." Perguntar: "Se foi plano e não acidente, o que isso muda no jeito como você olha para a cruz?"</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade (10 a 15 min)</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O desenho do plano de Deus". Cada criança cola uma cruz de papel sobre um coração vermelho, recorta o coração com ajuda, e escreve com ajuda do professor "Deus me amou primeiro".</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Linha do tempo de Deus". Cada criança desenha uma linha com três pontos: a promessa em Isaías, o cumprimento em Jesus e o futuro, a volta de Jesus. Escreve uma frase em cada ponto e apresenta à turma.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor, obrigado porque o Senhor avisou muito antes e cumpriu tudo. Obrigado porque a cruz não foi acidente, foi amor. Amém." Cada criança completa: "Obrigado, Jesus, porque..."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Isaías 53 faz parte da seção do servo do Senhor. O texto foi escrito séculos antes do nascimento de Jesus — os estudiosos reconhecem essa precedência mesmo quando debatem a datação exata da composição do livro. Em Atos 8.32-35 o etíope lê esta passagem e Filipe explica que ela fala de Jesus, mostrando como a igreja primitiva a interpretava.</p></div>
+</article>
+
+<!-- Aula 2 -->
+<article class="aula" id="aula-2">
+<p class="meta">Aula 2 · 07/03 · Domingo, manhã</p>
+<h3>O silêncio do servo</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Isaías 53.7-12 · Apoio: Isaías 53.7 (ARC); Atos 8.32-35 (ARC); 1 Pedro 2.24 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>O servo de Deus não se defendeu, não reclamou e não fugiu. Ficou em silêncio como um cordeiro. Jesus fez isso por nós: foi até o fim, e o sofrimento dele nos trouxe paz.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> entender as imagens do cordeiro e do silêncio do servo.</li><li><strong>Atitude:</strong> reconhecer a entrega de Jesus como amor e não como fraqueza.</li><li><strong>Prática:</strong> ficar em silêncio por alguns segundos antes de orar, lembrando o silêncio de Jesus.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O cordeirinho". Mostrar a figura de um cordeiro e lembrar que ele é manso, não briga e não reclama. Perguntar se já viram um animal manso assim. Dizer: Jesus foi manso assim.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Desafio do silêncio". Propor trinta segundos de silêncio total, sem rir nem falar. Depois perguntar como foi. Jesus ficou em silêncio quando podia se defender.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Jesus podia ter fugido. Podia ter gritado: "Eu não mereço isso!" Mas ele ficou quietinho, como um cordeirinho. Isaías escreveu: "Como um cordeiro foi levado ao matadouro, e como a ovelha muda perante os seus tosquiadores, ele não abriu a sua boca." Jesus não reclamou. Ele fez isso porque nos ama.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>O texto tem duas partes. A primeira (v. 7 a 9) descreve o sofrimento com três imagens: o cordeiro levado ao matadouro, o silêncio da ovelha tosquiada e a sepultura contada entre os ricos. A segunda (v. 10 a 12) é a virada: "o Senhor quis moê-lo; estendeu-se a sua alma como oferta pelo pecado", e depois "ele verá o fruto do seu trabalho". A expressão final, dividir os despojos com os poderosos, lembra a imagem de um vencedor de guerra. Perguntar: por que o silêncio pode ser uma forma de força?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Quando nos machucam, a vontade é revidar ou gritar. Jesus escolheu ficar quieto e continuar amando. Perguntar: "O que você faz quando alguém é chato com você?" Ensinar a respirar fundo antes de responder.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Existe diferença entre silêncio covarde e silêncio firme. Jesus não se defendeu porque a defesa não era o motivo dele. Proposta: nesta semana, em vez de revidar uma vez, escolher o silêncio e depois orar pela pessoa.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O cordeirinho de algodão". Cada criança cola algodão num cordeiro de papel e escreve, com ajuda, "Jesus é manso".</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Carta ao servo". Cada criança escreve três frases a Jesus sobre o que sentiu ao saber que ele ficou calado por ela. Dobra, guarda no envelope e leva para casa.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor Jesus, obrigado porque o Senhor não se defendeu. Ajuda-nos a não revidar quando alguém nos machucar. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Atos 8.32-35 mostra Filipe explicando esta passagem ao etíope e anunciando Jesus. 1 Pedro 2.22-24 aplica a mesma imagem: "o qual, quando o injuriavam, não injuriava". A figura do servo que se oferece era compreensível para quem conhecia o sistema de sacrifícios de Israel.</p></div>
+</article>
+
+<!-- Aula 3 -->
+<article class="aula" id="aula-3">
+<p class="meta">Aula 3 · 07/03 · Domingo, noite</p>
+<h3>A ovelha que se perdeu</h3>
+<span class="etiqueta">Somente 3 a 5 anos</span>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Isaías 53.6 · Apoio: Salmo 23.1-3 (ARC); Lucas 15.4-7 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Nós andamos perdidos como ovelhas, diz Isaías. O pastor Jesus nos busca e nos leva de volta. Ele não desiste de ninguém.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Isaías comparou as pessoas a ovelhas perdidas.</li><li><strong>Atitude:</strong> alegrar-se por ser buscado por Jesus.</li><li><strong>Prática:</strong> dizer a frase "Jesus é o meu pastor" durante a semana.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p><p>"Esconda a ovelha". Esconder uma ovelha de papel na sala e pedir que as crianças a encontrem. Conversar: quando a ovelha se perde, o pastor procura até achar.</p></div>
+<div class="bloco-aula"><p class="rotulo">História</p><p>O profeta disse que a gente faz igual às ovelhas: cada um vai para o seu lado, se desvia e se perde. Mas Jesus é o bom pastor. Ele deixa as outras ovelhas e vai atrás da que se perdeu. Quando acha, fica muito feliz e a carrega nos ombros.</p></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p><p>Quando fazemos algo errado, ficamos longe de Deus. Mas Jesus vem buscar. Perguntar: "Quem já se escondeu quando fez algo errado?" Deus não fica bravo com a ovelha que volta.</p></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p><p>"A ovelha no ombro". Cada criança cola uma ovelhinha de algodão no ombro de um pastor desenhado e escreve, com ajuda, "Jesus me busca".</p></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">Cada criança diz "Jesus é o meu pastor". Juntos: "Obrigado, Jesus, porque o Senhor não desiste de mim. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Esta aula retoma o texto da manhã com outra linguagem e acrescenta a parábola de Lucas 15. A faixa de 3 a 5 anos precisa de repetição afetiva, não de conteúdo novo. A imagem do pastor era cotidiana em Israel e aparece no Salmo 23.</p></div>
+</article>
+
+<!-- Aula 4 -->
+<article class="aula" id="aula-4">
+<p class="meta">Aula 4 · 10/03 · Quarta, noite</p>
+<h3>O silêncio diante do juiz</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 15.1-5 · Apoio: Marcos 15.2 (ARC); Isaías 53.7 (ARC); Lucas 23.4 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Jesus foi levado diante de Pilatos e acusado de muitas coisas. Podia se defender, e havia testemunhas do bem que fizera. Mas não respondeu nada. O silêncio dele cumpriu o que Isaías escreveu.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Jesus não se defendeu diante de Pilatos.</li><li><strong>Atitude:</strong> confiar que Jesus escolheu o silêncio por amor.</li><li><strong>Prática:</strong> quando for injustiçado, escolher responder com calma ou ficar em silêncio.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A culpa que não era minha". Perguntar quem já levou a culpa de algo que não fez. Conversar. Dizer: Jesus também levou a culpa de coisas que não eram dele.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"O julgamento". Simular um julgamento rápido com uma criança acusada de algo que claramente não fez e pedir que ela se defenda. Depois perguntar como foi. Jesus podia se defender e não fez.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Pilatos era o juiz. As pessoas acusaram Jesus de muitas coisas e contaram mentiras sobre ele. Pilatos perguntou: "Tu és o Rei dos judeus?" Jesus respondeu: "Tu o dizes." E depois não respondeu mais nada. Pilatos ficou admirado. Jesus não brigou e não gritou. Ele sabia que precisava passar por aquilo para nos salvar.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Marcos 15.1 registra a reunião do sinédrio logo cedo e a entrega de Jesus a Pilatos, o governador romano. A pergunta de Pilatos é política: uma acusação de traição ao império permitiria executar Jesus. A resposta "Tu o dizes" é afirmativa, mas não do jeito que Pilatos esperava. A partir daí Jesus ficou em silêncio, "de sorte que Pilatos se maravilhava". Marcos usa esse silêncio para mostrar que Jesus não é vítima das circunstâncias: ele entrega a própria vida. Perguntar: por que o silêncio de Jesus impressionou o juiz?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Às vezes alguém diz algo errado sobre nós e queremos gritar. Jesus ficou quieto. Perguntar: "O que você faz quando alguém fala mal de você?"</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Há diferença entre ficar calado por medo e ficar calado por domínio próprio. Perguntar: "Quando você já ficou calado porque sabia que a briga não ia resolver nada?"</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"Boca fechada, coração aberto". Cada criança desenha um rosto com a boca fechada e um coração aberto ao lado. Explicar: Jesus ficou calado por fora e cheio de amor por dentro.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"As perguntas de Pilatos". Cada criança escreve quatro perguntas que faria a Jesus se fosse Pilatos e depois anota, ao lado, o que os evangelhos mostram que Jesus responderia.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor Jesus, obrigado por não se defender e por ter escolhido sofrer por nós. Ensina-nos a ficar em silêncio quando for preciso. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>O sinédrio era o conselho supremo judaico. A autoridade romana não permitia aos judeus executar a pena de morte (João 18.31), e por isso Jesus foi levado a Pilatos. A acusação precisou ser política para ter peso legal: "rei dos judeus" soava como rebelião contra Roma.</p></div>
+</article>
+
+<!-- Aula 5 -->
+<article class="aula" id="aula-5">
+<p class="meta">Aula 5 · 14/03 · Domingo, manhã</p>
+<h3>Jesus tomou o meu lugar</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 15.6-15 · Apoio: Marcos 15.15 (ARC); Romanos 5.8 (ARC); 2 Coríntios 5.21 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Na festa, o povo podia pedir a libertação de um preso. Pediram Barrabás, um assassino, e entregaram Jesus. O inocente ficou no lugar do culpado. Jesus fez isso por mim.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Barrabás foi solto e Jesus condenado em seu lugar.</li><li><strong>Atitude:</strong> entender que a cruz é substituição e não acaso.</li><li><strong>Prática:</strong> agradecer a Jesus por ter ficado no meu lugar.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A troca de cadeiras". Mostrar duas cadeiras e duas fichas: uma escrita "culpado", outra "livre". Perguntar quem quer sentar na cadeira do castigo. Depois dizer que Jesus sentou nela por nós.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Quem sai da cadeira?" Apresentar um caso: dois meninos, um quebrou o vidro e o outro se oferece para pagar o conserto. Perguntar se isso é justo. Explicar o nome disso: substituição.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Todo ano, na festa da Páscoa, o povo podia pedir que Pilatos soltasse um preso. Estava lá um homem chamado Barrabás, que tinha feito coisas muito ruins. O povo gritou: "Solte Barrabás! Mate Jesus!" E assim Barrabás saiu livre, e Jesus ficou no lugar dele. Isso é o que Jesus fez por nós: ficou no nosso lugar.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Marcos apresenta Barrabás como preso "com os que tinham cometido homicídio na sedição" (v. 7): não era um prisioneiro qualquer. Pilatos tentou duas vezes libertar Jesus, porque percebeu que os principais sacerdotes o entregaram por inveja. A multidão foi persuadida pelos líderes a pedir Barrabás. "E Pilatos, querendo satisfazer a multidão, soltou-lhes Barrabás, e, açoitado Jesus, o entregou para que fosse crucificado" (v. 15). Marcos registra a ironia: o povo escolheu o culpado e rejeitou o inocente. Perguntar: quem está no lugar de quem?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Barrabás estava preso e saiu livre. Nós também fazemos coisas erradas e merecíamos castigo. Jesus ficou no nosso lugar. Perguntar: "Como você agradece a alguém que faz uma coisa muito boa por você?"</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Substituição é o coração do evangelho. Jesus não morreu apenas junto dos pecadores nem só por causa deles: morreu no lugar deles. Comparar com 2 Coríntios 5.21. Proposta: escrever o próprio nome no lugar de Barrabás e reler o texto assim.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A ficha trocada". Cada criança recebe uma ficha vermelha escrita "meu erro" e uma ficha branca escrita "Jesus me limpou". Colar a vermelha atrás da branca e mostrar que só a branca aparece.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Duas colunas". Cada criança desenha duas colunas, "o que Barrabás merecia" e "o que Barrabás recebeu", e depois repete o exercício com o próprio nome.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor Jesus, obrigado porque o Senhor ficou no meu lugar. Eu merecia o castigo e recebi o perdão. Amém." Cada criança diz o próprio nome na oração.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>A libertação de um preso na Páscoa é registrada por Marcos e pelos outros evangelhos. O açoitamento romano, citado no v. 15, era uma pena aplicada antes da crucificação e frequentemente letal. Barrabás é apresentado como amotinado e homicida, o que torna a troca ainda mais chocante.</p></div>
+</article>
+
+<!-- Aula 6 -->
+<article class="aula" id="aula-6">
+<p class="meta">Aula 6 · 14/03 · Domingo, noite</p>
+<h3>O amigo que ficou no meu lugar</h3>
+<span class="etiqueta">Somente 3 a 5 anos</span>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 15.6-15 · Apoio: Marcos 15.15 (ARC); Isaías 53.6 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Barrabás estava preso e Jesus ficou no lugar dele. Jesus também ficou no meu lugar. É o maior presente de amor que alguém pode receber.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber, de forma simples, que Jesus tomou o lugar de Barrabás e o meu.</li><li><strong>Atitude:</strong> alegrar-se por receber o presente de Jesus.</li><li><strong>Prática:</strong> agradecer a Jesus antes de dormir durante a semana.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p><p>"O presente do meu lugar". Mostrar uma caixa com duas figurinhas: um menino triste e um menino alegre. Contar que alguém trocou de lugar com o menino triste. É o que Jesus fez.</p></div>
+<div class="bloco-aula"><p class="rotulo">História</p><p>Havia um homem chamado Barrabás, que tinha feito coisas ruins e estava preso. Naquele dia, o povo podia escolher quem sairia da prisão. Gritaram: "Barrabás!" E Jesus, que não tinha feito nada de errado, foi ficar no lugar dele.</p></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p><p>Quando fazemos algo errado, merecíamos o castigo. Jesus disse: "Eu vou no seu lugar." Perguntar: "O que você sente quando alguém faz um favor muito grande para você?"</p></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p><p>"A ficha coberta". Cada criança cola uma ficha escura, que representa o erro, e cobre com uma ficha clara escrita "Jesus".</p></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">Cada criança diz "Jesus ficou no meu lugar" e depois "Obrigado, Jesus". Juntos: "Obrigado, Jesus, porque o Senhor ficou no meu lugar. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Esta aula retoma o texto da manhã com linguagem mais afetiva. Não detalhe com as crianças pequenas o tipo de crime de Barrabás. O foco é a troca: o inocente no lugar do culpado.</p></div>
+</article>
+
+<!-- Aula 7 -->
+<article class="aula" id="aula-7">
+<p class="meta">Aula 7 · 17/03 · Quarta, noite</p>
+<h3>A coroa que dizia a verdade</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 15.16-20 · Apoio: Marcos 15.17-18 (ARC); Isaías 53.3 (ARC); Filipenses 2.5-11 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Os soldados zombaram de Jesus: coroa de espinhos, manto roxo e a saudação "Salve, rei dos judeus". Sem saber, disseram a verdade. Ele é o Rei, de um reino diferente.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber o que os soldados fizeram com Jesus antes da crucificação.</li><li><strong>Atitude:</strong> reconhecer Jesus como Rei mesmo na humilhação.</li><li><strong>Prática:</strong> tratar com respeito as pessoas de quem os outros zombam.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A coroa e o chapéu". Mostrar uma coroa de papel e um chapéu comum. Perguntar quem usa coroa. Dizer que fizeram uma coroa de espinhos para Jesus, e que ele é o Rei de verdade.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Quem manda aqui?" Perguntar quem manda em casa, na escola e no país. Explicar que os soldados romanos tinham todo o poder e zombaram do prisioneiro. Mesmo assim, a verdade estava com o prisioneiro.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Os soldados levaram Jesus para um lugar chamado pretório. Tiraram a roupa dele, puseram nele um manto roxo, como o dos reis, e fizeram uma coroa de espinhos para colocar na cabeça dele. Depois batiam nele e diziam: "Salve, rei dos judeus!" Estavam zombando. Mas estavam dizendo uma verdade sem saber: Jesus é o Rei.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Marcos descreve quatro humilhações seguidas: vestem Jesus de púrpura, a cor imperial; colocam-lhe uma coroa de espinhos; saúdam-no como rei dos judeus; e batem na cabeça dele com uma cana. O manto e a coroa eram uma paródia da realeza. Depois "tiraram-lhe a púrpura e vestiram-lhe as suas vestes". A ironia é um recurso de Marcos: a cena que parece zombaria é, na verdade, a coroação do Rei. Compare com Filipenses 2.8-11: humilhado até a morte e depois exaltado. Perguntar: por que a zombaria dos soldados diz a verdade?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>As pessoas zombaram de Jesus. Nós também vemos gente zombar de outras. Perguntar: "Você já viu alguém sendo zombado? Como foi?" Ensinar que Jesus defende quem é zombado.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Há diferença entre ser rei e ser coroado. Jesus foi coroado com espinhos e é o Rei de verdade. Perguntar: "Como você trata quem está sendo humilhado na sua turma?" Proposta: nesta semana, elogiar alguém de quem os outros zombam.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"Minha coroa de rei". Cada criança monta uma coroa de papel e escreve, com ajuda, "Jesus é o Rei". Explicar que a coroa de Jesus foi diferente.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"As duas coroas". Cada criança desenha duas coroas, uma de espinhos e uma de ouro, e escreve embaixo da primeira "humilhação" e da segunda "exaltação".</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor Jesus, o Senhor é o Rei de verdade, mesmo quando foi humilhado. Ajuda-nos a tratar bem quem é zombado. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>O pretório era o local onde o governador se instalava em Jerusalém ou o quartel da guarda; os estudiosos debatem qual edifício era. A coorte podia reunir cerca de seiscentos soldados. A púrpura era a cor da realeza e do status, e aqui foi usada como zombaria. A cana servia de cetro improvisado.</p></div>
+</article>
+
+<!-- Aula 8 -->
+<article class="aula" id="aula-8">
+<p class="meta">Aula 8 · 21/03 · Domingo, manhã</p>
+<h3>O rei manso</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 11.1-11 · Apoio: Marcos 11.9-10 (ARC); Zacarias 9.9 (ARC); Salmo 118.25-26 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Jesus entrou em Jerusalém num jumentinho, como Zacarias havia anunciado. Não veio em cavalo de guerra: veio em mansidão. O povo gritou "Hosana!", que quer dizer "salva-nos". Ele veio salvar, mas do pecado.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Jesus entrou em Jerusalém num jumentinho e foi recebido com "Hosana".</li><li><strong>Atitude:</strong> acolher Jesus como Salvador e Rei manso.</li><li><strong>Prática:</strong> dizer "Hosana" ao orar durante a semana.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O desfile". Fazer um desfile pela sala com folhas de papel levantadas, cantando "Hosana". Explicar que o povo fez isso quando Jesus chegou.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Como um rei chega?" Perguntar como um governante chega quando visita uma cidade: carro blindado, segurança, cavalos. Comparar com Jesus, num jumentinho. Perguntar por que ele escolheu assim.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Jesus mandou dois amigos buscarem um jumentinho. Ele não tinha carro, não tinha cavalo e não tinha soldados. Entrou em Jerusalém sentado num jumentinho. O povo cortava folhas das árvores, jogava no caminho e gritava: "Hosana! Bendito o que vem em nome do Senhor!" Eles estavam muito felizes, e tinha muita gente lá.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>A cena acontece no Monte das Oliveiras, perto de Betfagé e Betânia. Jesus dá instruções precisas: um jumentinho que ninguém havia montado. Esse detalhe cumpre Zacarias 9.9, o rei que vem "montado num jumentinho, num filhote de jumenta". O "Hosana" vem do Salmo 118.25 e significa "salva-nos, agora", mas na época já era um grito de aclamação messiânica. O povo esperava um libertador político; Jesus veio libertar do pecado. Marcos encerra o relato de forma estranha: Jesus olha tudo, e como já é tarde, vai para Betânia. Ele não toma o poder naquele dia. Perguntar: por que um jumentinho e não um cavalo?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>O povo ficou muito feliz com Jesus. Perguntar: "Por que nós também ficamos felizes com Jesus?" Ele veio para nos salvar.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>O povo gritou "salva-nos" sem entender de quê. Também precisamos de salvação, e a maior é a do pecado. Proposta: nesta semana, quando alguém perguntar como foi o domingo, responder: "Hosana! Jesus é o rei manso."</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"Bandeira de Hosana". Cada criança faz uma bandeirinha com a palavra "Hosana!" e a levanta no momento da oração.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"A entrada na cidade". Cada criança desenha a cena: Jesus no jumentinho, o povo com folhas e a cidade ao fundo.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Hosana! Salva-nos, Senhor. Obrigado porque o Senhor veio como rei manso para nos salvar do pecado. Amém."</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>O Domingo de Ramos abre a Semana Santa. A aclamação "Hosana" vem do hebraico hoshia na, "salva-nos, agora", e aparecia no Salmo 118.25, cantado nas procissões do templo. O cavalo era o animal do guerreiro; o jumentinho é o do rei pacífico. Marcos registra que Jesus olhou tudo e foi para Betânia, porque a entrada não era o desfecho do plano.</p></div>
+</article>
+
+<!-- Aula 9 -->
+<article class="aula" id="aula-9">
+<p class="meta">Aula 9 · 21/03 · Domingo, noite</p>
+<h3>Hosana! O rei chegou</h3>
+<span class="etiqueta">Somente 3 a 5 anos</span>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 11.9-10 · Apoio: Marcos 11.8 (ARC); Salmo 118.26 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>O povo gritava "Hosana!" quando Jesus chegou. Hosana quer dizer "salva-nos". Nós também podemos dizer: Jesus, salva-me.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber o que o povo gritou na entrada de Jesus.</li><li><strong>Atitude:</strong> alegrar-se com a chegada de Jesus.</li><li><strong>Prática:</strong> dizer "Hosana" ao orar durante a semana.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p><p>"A fila da chegada". Fazer uma fila e receber cada criança com palmas e a palavra "Hosana". Conversar sobre como é bom ser recebido com alegria.</p></div>
+<div class="bloco-aula"><p class="rotulo">História</p><p>Jesus chegou à cidade e o povo fez uma festa. Jogavam folhas no chão e cantavam bem alto: "Hosana! Bendito o que vem em nome do Senhor!" Hosana quer dizer "salva". Eles queriam que Jesus os livrasse dos soldados romanos. Mas Jesus veio salvar do pecado, que é maior.</p></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p><p>Quando cantamos "Hosana", estamos pedindo a Deus que nos salve. Perguntar: "Do que você precisa ser salvo? Do medo? Da raiva?" Deus ouve.</p></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p><p>"A coroa de folhas". Cada criança cola folhas de papel verde numa coroa de cartolina e escreve, com ajuda, "Hosana".</p></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">Todos gritam "Hosana!" juntos, e depois cada criança diz uma coisa pela qual quer agradecer a Jesus.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Esta aula retoma o texto da manhã com linguagem infantil. Não aprofunde a expectativa política do povo; o foco é a alegria de receber Jesus e o significado de "Hosana". Repetir a mesma ideia em duas linguagens é o que fixa o aprendizado nesta idade.</p></div>
+</article>
+
+<!-- Aula 10 -->
+<article class="aula" id="aula-10">
+<p class="meta">Aula 10 · 24/03 · Quarta, noite</p>
+<h3>O caminho aberto</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 15.21-39 · Apoio: Marcos 15.33-34 (ARC); Marcos 15.38 (ARC); Hebreus 10.19-22 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Jesus foi crucificado e, depois de três horas de trevas, entregou a vida. Naquele instante o véu do templo se rasgou de alto a baixo. O caminho até Deus estava aberto. A cruz não foi derrota: foi a porta.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Jesus morreu na cruz e que o véu do templo se rasgou.</li><li><strong>Atitude:</strong> confiar que Deus não está longe.</li><li><strong>Prática:</strong> orar em voz alta, sabendo que pode falar com Deus diretamente.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A cortina". Pendurar um lençol na sala e pedir que as crianças fiquem atrás. Explicar que no templo havia uma cortina que separava o lugar mais sagrado, onde só o sacerdote entrava. Depois retirar o lençol: Jesus abriu o caminho.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"Quem pode entrar?" Perguntar quem pode entrar em lugares restritos: o cofre do banco, a cabine do piloto. Explicar a restrição do santuário e a mudança que aconteceu na cruz.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Jesus foi colocado numa cruz, com dois homens maus, um de cada lado. Ele estava com sede e não reclamou. Ao meio-dia ficou tudo escuro, muito escuro, por três horas. Então Jesus gritou bem alto: "Deus meu, Deus meu, por que me desamparaste?" E depois deu um grande brado e morreu. Naquele momento, a cortina do templo se rasgou de cima até embaixo. O soldado que estava ali disse: "Verdadeiramente, este homem era o Filho de Deus!"</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>O texto começa com Simão Cireneu, que voltava do campo e foi obrigado a carregar a cruz; Marcos registra os nomes dos filhos dele, o que sugere que a comunidade conhecia a família. Jesus recusou o vinho com mirra, oferecido como analgésico. A crucificação aconteceu no Gólgota, "lugar da caveira", na hora terceira, as nove da manhã. Da hora sexta à hora nona, do meio-dia às três da tarde, houve trevas sobre toda a terra. Jesus grita o Salmo 22.1, dá um grande brado e morre. O véu do templo se rasga em dois, de alto a baixo, um detalhe que Marcos destaca. O centurião, um pagão, reconhece: "Verdadeiramente, este homem era o Filho de Deus." Perguntar: por que o véu rasgado importa para nós?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Com a cortina, ninguém podia entrar. Com Jesus, a cortina se abriu e agora todos podem chegar a Deus. Perguntar: "Você já sentiu que Deus está longe? Ele não está."</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>O rasgo é de alto a baixo, não foi mão humana. Hebreus 10.19-22 diz que temos ousadia para entrar no santuário pelo sangue de Jesus. Proposta: orar uma vez em voz alta nesta semana, sem vergonha dos outros.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A cortina rasgada". Cada criança cola uma tira de papel sobre um coração desenhado e depois a tira é rasgada ao meio. Explicar: agora o caminho está aberto.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"O caminho aberto". Cada criança desenha o templo, o véu e o caminho até o centro do santuário, e escreve ao lado Hebreus 10.22.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor, obrigado porque o Senhor abriu o caminho para mim. Eu posso falar contigo sem medo. Amém." Cada criança ora uma frase em voz alta.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>A hora nona judaica corresponde a três da tarde. O Salmo 22, citado por Jesus, é um lamento que termina em confiança e louvor. O véu separava o Santo dos Santos, e o seu rasgo de alto a baixo, registrado também por Mateus, indica que a barreira caiu. O centurião era o oficial romano que supervisionava a execução.</p></div>
+</article>
+
+<!-- Aula 11 -->
+<article class="aula" id="aula-11">
+<p class="meta">Aula 11 · 28/03 · Domingo, manhã</p>
+<h3>Ele não está aqui: ressuscitou!</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 16.1-8 · Apoio: Marcos 16.6 (ARC); 1 Coríntios 15.3-4 (ARC); Romanos 6.9 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>As mulheres foram ao túmulo com perfume, pensando em morte. Encontraram a pedra removida e ouviram: "Ele não está aqui; ressuscitou." A ressurreição é a resposta de Deus: a morte não venceu.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> saber que Jesus ressuscitou no primeiro dia da semana e que o túmulo estava vazio.</li><li><strong>Atitude:</strong> alegrar-se com a ressurreição como vitória.</li><li><strong>Prática:</strong> dizer "Jesus está vivo" ao acordar durante a semana.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O túmulo vazio". Montar uma caixa escura como túmulo e mostrar que está vazia. Explicar que foi isso que as mulheres viram. Perguntar: "Onde está Jesus?"</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"A notícia impossível". Contar uma notícia absurda e perguntar se acreditariam. Depois dizer que a ressurreição parece absurda e é verdadeira. Perguntar por que é a notícia mais importante da história.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>No domingo bem cedo, as mulheres foram ao túmulo levando perfumes. Estavam tristes. No caminho perguntaram: "Quem vai tirar a pedra da porta?" Quando chegaram, a pedra já estava fora. Viram um anjo vestido de branco, que disse: "Não tenham medo. Vocês procuram Jesus, que foi crucificado. Ele não está aqui. Ressuscitou! Vão contar aos discípulos."</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Marcos 16.1 menciona três mulheres: Maria Madalena, Maria, mãe de Tiago, e Salomé. Elas compraram aromas para ungir o corpo, um gesto de cuidado com os mortos. A pergunta do caminho é prática: "Quem nos revolverá a pedra da porta do sepulcro?" O anjo anuncia o fato com uma frase central: "Ele não está aqui; ressuscitou" (v. 6). Depois dá um nome e um lugar — "eis aqui o lugar onde o puseram" — e um pedido: "Ide, dizei." Marcos termina o evangelho com as mulheres possuídas de temor, sem dizer nada a ninguém. O final de Marcos é o mais discutido do Novo Testamento, e os versículos 9 a 20 aparecem em manuscritos posteriores. Perguntar: por que é importante que o túmulo estivesse vazio?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Quando alguém que amamos morre, ficamos tristes. Mas Jesus venceu a morte. Perguntar: "Do que você tem medo?" Jesus é maior que o medo.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>A ressurreição não é só um milagre, é o fundamento da fé. 1 Coríntios 15.3-4 diz que aconteceu "segundo as Escrituras". Proposta: nesta semana, ao contar a boa notícia, começar com "Ele não está aqui".</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"A pedra removida". Cada criança decora uma pedra de papel e escreve, com ajuda, "Ele não está aqui".</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"As três notícias". Cada criança faz um cartão com três linhas, "morreu", "foi sepultado" e "ressuscitou", e escreve no verso 1 Coríntios 15.3-4.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor Jesus, o Senhor está vivo! Obrigado porque o túmulo está vazio e a morte não é o fim. Amém." Cada criança diz uma frase.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>A Páscoa cristã celebra a ressurreição e não se confunde com a celebração judaica nem com símbolos comerciais como coelhos e ovos. As três mulheres foram ao túmulo após o sábado, no primeiro dia da semana. O final abrupto de Marcos, no versículo 8, é considerado pelos estudiosos o mais provável; os versículos 9 a 20 têm transmissão posterior. Ensine a ressurreição como fato do evangelho, não como alegoria.</p></div>
+</article>
+
+<!-- Aula 12 -->
+<article class="aula" id="aula-12">
+<p class="meta">Aula 12 · 28/03 · Domingo, noite</p>
+<h3>Festa da ressurreição</h3>
+<span class="etiqueta">Somente 3 a 5 anos</span>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: Marcos 16.6 · Apoio: Marcos 16.1-2 (ARC); 1 Coríntios 15.4 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>Fechamos o mês com uma festa. Jesus está vivo! O túmulo está vazio. Podemos celebrar juntos, com alegria.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> recapitular as histórias do mês.</li><li><strong>Atitude:</strong> alegrar-se por pertencer à igreja.</li><li><strong>Prática:</strong> participar da celebração coletiva.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p><p>"A música do mês". Cantar juntos um dos cânticos usados no mês.</p></div>
+<div class="bloco-aula"><p class="rotulo">História</p><p>Recontar, com ajuda das crianças, as três histórias principais: o cordeiro de Isaías, Jesus na cruz e o túmulo vazio. Depois dizer: tudo isso mostra a mesma coisa. Jesus morreu e ressuscitou por nós.</p></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p><p>Cada criança diz uma coisa que agradece do mês. Encerrar com um abraço coletivo.</p></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p><p>"Coroa da ressurreição". Cada criança faz uma coroa de papel com a frase "Jesus está vivo" e enfeita com adesivos.</p></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">Oração final festiva, com todos de mãos dadas.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>Encerrar o mês com celebração reforça a memória afetiva e associa a ressurreição à alegria. Deixe o clima leve: este encontro é de festa, não de avaliação.</p></div>
+</article>
+
+<!-- Aula 13 -->
+<article class="aula" id="aula-13">
+<p class="meta">Aula 13 · 31/03 · Quarta, noite</p>
+<h3>A notícia que precisa ser contada</h3>
+<p class="meta" style="text-transform:none;color:#555;font-weight:400;">Texto central: 1 Coríntios 15.1-8 · Apoio: Marcos 16.9-11 (ARC); Atos 1.8 (ARC); Romanos 10.9 (ARC).</p>
+<div class="bloco-aula"><p class="rotulo">Mensagem</p><p>O evangelho é uma notícia que se recebe, se guarda e se passa adiante. Paulo lista as testemunhas: Pedro, os doze, mais de quinhentos, Tiago, todos os apóstolos e ele mesmo. A ressurreição não é uma ideia: é uma notícia com testemunhas, e nós somos os próximos a contá-la.</p></div>
+<div class="bloco-aula"><p class="rotulo">Objetivos</p><ul><li><strong>Conhecimento:</strong> conhecer o resumo do evangelho em 1 Coríntios 15.1-8.</li><li><strong>Atitude:</strong> assumir que a notícia também é minha para contar.</li><li><strong>Prática:</strong> contar a alguém nesta semana, em uma frase, que Jesus morreu e ressuscitou.</li></ul></div>
+<div class="bloco-aula"><p class="rotulo">Quebra-gelo</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O telefone sem fio". Brincar de telefone sem fio com uma frase sobre Jesus. Conversar: quando a gente passa adiante, a notícia chega a mais gente.</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"As testemunhas". Perguntar como se prova que viu algo. Explicar que o evangelho tem testemunhas: mais de quinhentas pessoas viram Jesus vivo.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">História</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Jesus apareceu vivo para muitas pessoas. Apareceu para Maria Madalena, que chorava. Apareceu para os amigos. E depois subiu para o céu, dizendo: "Vão por todo o mundo e contem a boa notícia." A notícia que chegou até a gente é a mesma que eles contaram: Jesus está vivo!</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>Paulo cita o que "primeiramente" recebeu, a tradição mais antiga que temos sobre a fé cristã: Cristo morreu pelos nossos pecados, foi sepultado, ressuscitou no terceiro dia, segundo as Escrituras, e apareceu a Cefas, aos doze, a mais de quinhentos irmãos de uma vez, a Tiago, a todos os apóstolos e, por último, a ele. A palavra evangelho significa boa notícia, o anúncio de uma vitória. Em Atos 1.8, Jesus define o alcance: em Jerusalém, na Judeia, em Samaria e até aos confins da terra. Perguntar: se você fosse a única testemunha de uma boa notícia, o que faria?</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Aplicação</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>Quando recebemos uma notícia boa, queremos contar. Jesus está vivo é a melhor notícia. Perguntar: "Quem você quer contar sobre Jesus?"</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>A notícia não é minha, mas a tarefa de contar é minha. Não preciso saber tudo, só preciso contar o que recebi. Proposta: escrever uma frase e contá-la a alguém da família nesta semana.</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Atividade</p>
+<div class="versoes">
+<div class="versao"><p class="rotulo-v">3 a 5 anos</p><p>"O cartão da notícia". Cada criança decora um cartão e o professor escreve "Jesus está vivo".</p></div>
+<div class="versao"><p class="rotulo-v">6 a 10 anos</p><p>"A lista das testemunhas". Cada criança desenha uma linha com os nomes de 1 Coríntios 15.5-8 e, no fim da linha, escreve "e eu".</p></div>
+</div></div>
+<div class="bloco-aula"><p class="rotulo">Oração</p><p class="oracao">"Senhor, obrigado porque alguém me contou essa notícia. Ajuda-me a contar também. Amém." Cada criança diz o nome de alguém para quem quer contar.</p></div>
+<div class="bloco-aula"><p class="rotulo">Para o professor</p><p>1 Coríntios 15 é o capítulo mais extenso sobre a ressurreição. Os versículos 3 e 4 são uma tradição muito antiga, recebida poucos anos após a morte de Jesus, e por isso são considerados uma das evidências mais antigas da fé cristã. A comissão de pregar aparece em Atos 1.8, fora do trecho de transmissão discutida de Marcos 16.9-20.</p></div>
+</article>
+
+</section>
+
+<!-- SEÇÃO 3 -->
+<section class="secao painel-aba" id="orientacoes" role="tabpanel">
+<h2>Orientações para o professor</h2>
+<p class="sub">Seis cuidados para conduzir as aulas de março.</p>
+<div class="cartao">
+<ol class="lista-cuidados">
+<li><strong>Prepare o ambiente</strong> — organize a sala antes da chegada das crianças e separe os materiais de cada aula. O mês usa material simples e barato: papel cartão e cartolina, papel cinza, cola, tesoura sem ponta, lápis de cor, canetinhas, canetas, adesivos, algodão, palitos de churrasco sem ponta, tiras de papel ou tecido e um lençol para a aula 10.</li>
+<li><strong>Atenção ao calendário da Páscoa</strong> — março de 2027 tem o Domingo de Ramos em 21/03 e a Páscoa em 28/03. As aulas 8 e 9 preparam a entrada em Jerusalém, e as aulas 11 e 12 celebram a ressurreição. Não há interrupções no mês.</li>
+<li><strong>Como usar este documento</strong> — cada aula traz uma versão para 3 a 5 anos e outra para 6 a 10 anos dos quatro itens que mudam. Leia sempre a versão dos menores primeiro, mesmo que você trabalhe com a turma maior.</li>
+<li><strong>Gestão do tempo</strong> — o total de cada aula fica entre 30 e 45 minutos. Para turmas agitadas ou horários curtos, reduza a história para 12 minutos e a atividade para 8.</li>
+<li><strong>Bíblia sempre aberta</strong> — leia o texto na ARC durante a história. Ensine as crianças a localizar os versículos na própria Bíblia.</li>
+<li><strong>Oração participativa</strong> — não transforme a oração em monólogo. Deixe cada criança dizer uma frase, um nome ou um agradecimento.</li>
+</ol>
+<div class="destaque">
+<h4>Sobre a cruz e a ressurreição</h4>
+<p>A faixa de 3 a 5 anos não precisa de detalhes de violência. Fale do amor de Jesus, do silêncio dele e do túmulo vazio, sem descrever o sofrimento físico. A Páscoa que celebramos é a ressurreição de Cristo, não símbolos comerciais.</p>
+</div>
+</div>
+</section>
+
+<!-- SEÇÃO 4 -->
+<section class="secao painel-aba" id="cronograma" role="tabpanel">
+<h2>Cronograma de março</h2>
+<p class="sub">Datas, turnos, textos bíblicos e turmas de cada encontro.</p>
+<div class="tabela-wrap">
+<table class="cronograma" id="tabela-cronograma">
+<thead>
+<tr><th>Nº</th><th>Data</th><th>Dia e turno</th><th>Aula</th><th>Texto bíblico</th><th>Turmas</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>03/03</td><td>Quarta, noite</td><td>Deus avisou muito antes</td><td>Isaías 53.1-6</td><td>3–5 e 6–10</td></tr>
+<tr><td>2</td><td>07/03</td><td>Domingo, manhã</td><td>O cordeiro que não abriu a boca</td><td>Isaías 53.7-12</td><td>3–5 e 6–10</td></tr>
+<tr><td>3</td><td>07/03</td><td>Domingo, noite</td><td>A ovelha que se perdeu</td><td>Isaías 53.6</td><td>Somente 3–5</td></tr>
+<tr><td>4</td><td>10/03</td><td>Quarta, noite</td><td>O rei que ficou calado</td><td>Marcos 15.1-5</td><td>3–5 e 6–10</td></tr>
+<tr><td>5</td><td>14/03</td><td>Domingo, manhã</td><td>Jesus tomou o meu lugar</td><td>Marcos 15.6-15</td><td>3–5 e 6–10</td></tr>
+<tr><td>6</td><td>14/03</td><td>Domingo, noite</td><td>O amigo no meu lugar</td><td>Marcos 15.6-15</td><td>Somente 3–5</td></tr>
+<tr><td>7</td><td>17/03</td><td>Quarta, noite</td><td>O rei coroado de espinhos</td><td>Marcos 15.16-20</td><td>3–5 e 6–10</td></tr>
+<tr><td>8</td><td>21/03</td><td>Domingo, manhã</td><td>O rei que veio no jumentinho</td><td>Marcos 11.1-11</td><td>3–5 e 6–10</td></tr>
+<tr><td>9</td><td>21/03</td><td>Domingo, noite</td><td>Hosana! O rei chegou</td><td>Marcos 11.9-10</td><td>Somente 3–5</td></tr>
+<tr><td>10</td><td>24/03</td><td>Quarta, noite</td><td>O véu se rasgou</td><td>Marcos 15.21-39</td><td>3–5 e 6–10</td></tr>
+<tr><td>11</td><td>28/03</td><td>Domingo, manhã</td><td>Ele não está aqui: ressuscitou!</td><td>Marcos 16.1-8</td><td>3–5 e 6–10</td></tr>
+<tr><td>12</td><td>28/03</td><td>Domingo, noite</td><td>Festa da ressurreição</td><td>Marcos 16.6</td><td>Somente 3–5</td></tr>
+<tr><td>13</td><td>31/03</td><td>Quarta, noite</td><td>Ide e contai: eu vi o Senhor</td><td>1 Coríntios 15.1-8</td><td>3–5 e 6–10</td></tr>
+</tbody>
+</table>
+</div>
+<p class="total-linha">Total: 13 encontros para a faixa de 3 a 5 anos e 9 encontros para a faixa de 6 a 10 anos, entre os dias 3 e 31 de março de 2027. O Domingo de Ramos é 21/03 e a Páscoa é 28/03. Não há interrupções no mês.</p>
+<div style="margin-top:12px;">
+<button class="btn-acao" type="button" id="btn-copiar-cronograma">Copiar o cronograma</button>
+<button class="btn-acao secundario" type="button" onclick="window.print()">Imprimir o cronograma</button>
+</div>
+</section>
+
+<!-- SEÇÃO 5 -->
+<section class="secao painel-aba" id="material" role="tabpanel">
+<h2>Material de apoio às atividades</h2>
+<p class="sub">Dois arquivos separados, para o plano continuar leve.</p>
+<div class="grade-material">
+<div class="cartao card-material">
+<p class="rotulo-autor">Opção A</p>
+<h3>Folhas de apoio</h3>
+<p>22 folhas A4 em preto e branco, uma por faixa etária, mais os gabaritos. Usa apenas lápis, lápis de cor e tesoura sem ponta.</p>
+<a class="link-acao" data-material="folhas" href="#">Abrir as folhas de apoio →</a>
+</div>
+<div class="cartao card-material">
+<p class="rotulo-autor">Opção B</p>
+<h3>Atividades mão na massa</h3>
+<p>As 13 atividades com imagem de referência, material quantificado e passo a passo, mais a lista de compras do mês.</p>
+<a class="link-acao" data-material="atividades" href="#">Abrir as atividades →</a>
+</div>
+</div>
+<div class="cartao">
+<h3>Atalhos por aula</h3>
+<p class="sub" style="margin-bottom:8px;">Cada linha leva ao material da aula.</p>
+<ul class="atalhos-material">
+<li>Aula 1 · 03/03 → <a class="link-acao" data-material="folhas" data-aula="1" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="1" href="#">Atividade</a></li>
+<li>Aula 2 · 07/03 → <a class="link-acao" data-material="folhas" data-aula="2" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="2" href="#">Atividade</a></li>
+<li>Aula 3 · 07/03 → <a class="link-acao" data-material="folhas" data-aula="3" href="#">Folhas</a> <span class="etiqueta">só 3 a 5 anos</span></li>
+<li>Aula 4 · 10/03 → <a class="link-acao" data-material="folhas" data-aula="4" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="4" href="#">Atividade</a></li>
+<li>Aula 5 · 14/03 → <a class="link-acao" data-material="folhas" data-aula="5" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="5" href="#">Atividade</a></li>
+<li>Aula 6 · 14/03 → <a class="link-acao" data-material="folhas" data-aula="6" href="#">Folhas</a> <span class="etiqueta">só 3 a 5 anos</span></li>
+<li>Aula 7 · 17/03 → <a class="link-acao" data-material="folhas" data-aula="7" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="7" href="#">Atividade</a></li>
+<li>Aula 8 · 21/03 → <a class="link-acao" data-material="folhas" data-aula="8" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="8" href="#">Atividade</a></li>
+<li>Aula 9 · 21/03 → <a class="link-acao" data-material="folhas" data-aula="9" href="#">Folhas</a> <span class="etiqueta">só 3 a 5 anos</span></li>
+<li>Aula 10 · 24/03 → <a class="link-acao" data-material="folhas" data-aula="10" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="10" href="#">Atividade</a></li>
+<li>Aula 11 · 28/03 → <a class="link-acao" data-material="folhas" data-aula="11" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="11" href="#">Atividade</a></li>
+<li>Aula 12 · 28/03 → <a class="link-acao" data-material="folhas" data-aula="12" href="#">Folhas</a> <span class="etiqueta">só 3 a 5 anos</span></li>
+<li>Aula 13 · 31/03 → <a class="link-acao" data-material="folhas" data-aula="13" href="#">Folhas</a> / <a class="link-acao" data-material="atividades" data-aula="13" href="#">Atividade</a></li>
+</ul>
+<p class="nota">Os três arquivos devem ficar na mesma pasta, com os nomes exatos, para os links funcionarem.</p>
+<p class="nota-links">Se algum link abrir em branco, confira se o arquivo está na mesma pasta com o nome exato.</p>
+<p class="nota-links">Fotos da liderança: pesset.jpg e thalita.jpg na mesma pasta (opcional — sem elas aparecem as iniciais).</p>
+<p class="arquivos-esperados">Arquivos esperados: Folhas_Opcao_A_Marco_2027.html e Atividades_Opcao_B_Marco_2027.html</p>
+</div>
+</section>
+
+<footer class="rodape">SIB · Ministério Infantil · Segunda Igreja Batista de Rondonópolis/MT</footer>
+
+</div>
+
+<script>
+const MATERIAL = {
+folhas: "Folhas_Opcao_A_Marco_2027.html",
+atividades: "Atividades_Opcao_B_Marco_2027.html"
+};
+(function () {
+try {
+document.querySelectorAll('[data-material="folhas"]').forEach(function (a) { a.href = MATERIAL.folhas; });
+document.querySelectorAll('[data-material="atividades"]').forEach(function (a) { a.href = MATERIAL.atividades; });
+document.querySelectorAll('[data-aula]').forEach(function (a) {
+var n = a.getAttribute('data-aula');
+a.href = (a.getAttribute('data-material') === 'folhas' ? MATERIAL.folhas : MATERIAL.atividades) + "#aula-" + n;
+});
+var abas = document.querySelectorAll('.barra-plano button[data-aba]');
+function mostrarAba(id) {
+abas.forEach(function (b) {
+var on = b.getAttribute('data-aba') === id;
+b.classList.toggle('ativo', on);
+b.setAttribute('aria-selected', on ? 'true' : 'false');
+});
+document.querySelectorAll('.painel-aba').forEach(function (p) {
+p.classList.toggle('ativo', p.id === id);
+});
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+abas.forEach(function (b) {
+b.addEventListener('click', function () { mostrarAba(b.getAttribute('data-aba')); });
+});
+var atual = 1;
+var total = 13;
+function mostrarAula(n) {
+atual = Math.max(1, Math.min(total, n));
+document.querySelectorAll('.aula').forEach(function (a) {
+a.classList.toggle('ativa', a.id === 'aula-' + atual);
+});
+document.querySelectorAll('[data-aula-chip]').forEach(function (c) {
+c.classList.toggle('ativo', Number(c.getAttribute('data-aula-chip')) === atual);
+});
+document.getElementById('aula-ant').disabled = atual === 1;
+document.getElementById('aula-prox').disabled = atual === total;
+var alvo = document.getElementById('aula-' + atual);
+if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('[data-aula-chip]').forEach(function (c) {
+c.addEventListener('click', function () { mostrarAula(Number(c.getAttribute('data-aula-chip'))); });
+});
+document.getElementById('aula-ant').addEventListener('click', function () { mostrarAula(atual - 1); });
+document.getElementById('aula-prox').addEventListener('click', function () { mostrarAula(atual + 1); });
+mostrarAula(1);
+
+var btn = document.getElementById('btn-copiar-cronograma');
+if (btn) {
+btn.addEventListener('click', function () {
+var linhas = [];
+document.querySelectorAll('#tabela-cronograma tr').forEach(function (tr) {
+var cels = [];
+tr.querySelectorAll('th,td').forEach(function (c) { cels.push(c.textContent.trim()); });
+linhas.push(cels.join('\t'));
+});
+var texto = linhas.join('\n');
+var ok = function () {
+if (window.skipUI && window.skipUI.toast) window.skipUI.toast('Cronograma copiado para a área de transferência', { type: 'success' });
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(texto).then(ok).catch(function () {});
+} else {
+var ta = document.createElement('textarea');
+ta.value = texto;
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); ok(); } catch (e) {}
+document.body.removeChild(ta);
+}
+});
+}
+} catch (e) {
+console.error(e);
+}
+})();
+</script>
+<script>
+// Keep shell.js loaded before this page's logic: its toast helper is used above.
+</script>
+</body>
+</html>
